@@ -1,5 +1,5 @@
 {
-  "recordedAt": "2026-10-24T14:41:10.982Z",
+  "recordedAt": "2026-11-07T21:20:09.333Z",
   "tool": "axe-core 4.14.0",
   "tags": [
     "wcag2a",
@@ -11,151 +11,151 @@
     {
       "theme": "default",
       "view": "welcome",
-      "ms": 153,
+      "ms": 76,
       "violations": []
     },
     {
       "theme": "graphite-pro",
       "view": "appearance dialog",
-      "ms": 329,
+      "ms": 268,
       "violations": []
     },
     {
       "theme": "graphite-pro",
       "view": "Design",
-      "ms": 522,
+      "ms": 202,
       "violations": []
     },
     {
       "theme": "graphite-pro",
       "view": "Explain",
-      "ms": 247,
+      "ms": 98,
       "violations": []
     },
     {
       "theme": "graphite-pro",
       "view": "Analyze",
-      "ms": 482,
+      "ms": 213,
       "violations": []
     },
     {
       "theme": "graphite-pro",
       "view": "Compare",
-      "ms": 301,
+      "ms": 67,
       "violations": []
     },
     {
       "theme": "graphite-pro",
       "view": "command palette",
-      "ms": 664,
+      "ms": 177,
       "violations": []
     },
     {
       "theme": "midnight-blue",
       "view": "appearance dialog",
-      "ms": 1037,
+      "ms": 223,
       "violations": []
     },
     {
       "theme": "midnight-blue",
       "view": "Design",
-      "ms": 855,
+      "ms": 219,
       "violations": []
     },
     {
       "theme": "midnight-blue",
       "view": "Explain",
-      "ms": 498,
+      "ms": 103,
       "violations": []
     },
     {
       "theme": "midnight-blue",
       "view": "Analyze",
-      "ms": 906,
+      "ms": 165,
       "violations": []
     },
     {
       "theme": "midnight-blue",
       "view": "Compare",
-      "ms": 279,
+      "ms": 60,
       "violations": []
     },
     {
       "theme": "midnight-blue",
       "view": "command palette",
-      "ms": 839,
+      "ms": 236,
       "violations": []
     },
     {
       "theme": "light-studio",
       "view": "appearance dialog",
-      "ms": 1131,
+      "ms": 239,
       "violations": []
     },
     {
       "theme": "light-studio",
       "view": "Design",
-      "ms": 601,
+      "ms": 204,
       "violations": []
     },
     {
       "theme": "light-studio",
       "view": "Explain",
-      "ms": 321,
+      "ms": 118,
       "violations": []
     },
     {
       "theme": "light-studio",
       "view": "Analyze",
-      "ms": 584,
+      "ms": 206,
       "violations": []
     },
     {
       "theme": "light-studio",
       "view": "Compare",
-      "ms": 259,
+      "ms": 85,
       "violations": []
     },
     {
       "theme": "light-studio",
       "view": "command palette",
-      "ms": 697,
+      "ms": 248,
       "violations": []
     },
     {
       "theme": "developer-studio",
       "view": "appearance dialog",
-      "ms": 628,
+      "ms": 218,
       "violations": []
     },
     {
       "theme": "developer-studio",
       "view": "Design",
-      "ms": 640,
+      "ms": 216,
       "violations": []
     },
     {
       "theme": "developer-studio",
       "view": "Explain",
-      "ms": 333,
+      "ms": 125,
       "violations": []
     },
     {
       "theme": "developer-studio",
       "view": "Analyze",
-      "ms": 654,
+      "ms": 188,
       "violations": []
     },
     {
       "theme": "developer-studio",
       "view": "Compare",
-      "ms": 256,
+      "ms": 171,
       "violations": []
     },
     {
       "theme": "developer-studio",
       "view": "command palette",
-      "ms": 664,
+      "ms": 212,
       "violations": []
     }
   ]

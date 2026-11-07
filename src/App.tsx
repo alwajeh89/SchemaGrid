@@ -43,11 +43,18 @@ function Root() {
   useEffect(() => { loadAutosave().then(saved => { if (saved) loadProject(saved); setHydrated(true) }).catch(() => { setHydrated(true); notify('error', 'Local autosave could not be read. You can still export project JSON.') }) }, [loadProject, notify])
   useEffect(() => { if (!hydrated || !started) return; setSaveStatus('Saving…'); const timer = setTimeout(() => { autosaveProject(toProject()).then(() => { autosaveFailed.current = false; setSaveStatus('Saved locally') }).catch(() => { setSaveStatus('Save failed'); if (!autosaveFailed.current) notify('error', 'Autosave failed. Export project JSON to avoid losing work.'); autosaveFailed.current = true }) }, 700); return () => clearTimeout(timer) }, [hydrated, started, schema, jsonInput, projectName, snapshots, dialect, diagram, toProject, notify])
   useEffect(() => { if (!notice) return; const timer = setTimeout(clearNotice, notice.kind==='error'?8000:3500); return () => clearTimeout(timer) }, [notice, clearNotice])
+  const goHome = useCallback(async () => {
+    try {
+      await autosaveProject(useAppStore.getState().toProject())
+      useAppStore.setState({ started: false, focusMode: false, notice: undefined })
+      setSaveStatus('Saved locally')
+    } catch { notify('error', 'Could not save your workspace. Save or export your project before returning home.') }
+  }, [notify])
   if (!hydrated) return <div className="app-loading"><Brand/><span className="loader"/>Loading local workspace…</div>
-  return <>{started?<Workspace saveStatus={saveStatus} onAppearance={openAppearance}/>:<Welcome onAppearance={openAppearance}/>}<Suspense fallback={null}>{appearance&&<AppearanceSettings onClose={closeAppearance}/>}</Suspense>{notice && <div className={`toast toast-${notice.kind}`} role={notice.kind === 'error' ? 'alert' : 'status'} aria-live={notice.kind === 'error' ? 'assertive' : 'polite'}><span className="toast-icon">{notice.kind === 'success' ? <Check size={16}/> : <ShieldAlert size={16}/>}</span>{notice.message}<button aria-label="Dismiss notification" onClick={clearNotice}>×</button></div>}</>
+  return <>{started?<Workspace saveStatus={saveStatus} onAppearance={openAppearance} onHome={goHome}/>:<Welcome onAppearance={openAppearance}/>}<Suspense fallback={null}>{appearance&&<AppearanceSettings onClose={closeAppearance}/>}</Suspense>{notice && <div className={`toast toast-${notice.kind}`} role={notice.kind === 'error' ? 'alert' : 'status'} aria-live={notice.kind === 'error' ? 'assertive' : 'polite'}><span className="toast-icon">{notice.kind === 'success' ? <Check size={16}/> : <ShieldAlert size={16}/>}</span>{notice.message}<button aria-label="Dismiss notification" onClick={clearNotice}>×</button></div>}</>
 }
 
-const Workspace=memo(function Workspace({ saveStatus,onAppearance }: { saveStatus: string;onAppearance():void }) {
+const Workspace=memo(function Workspace({ saveStatus,onAppearance,onHome }: { saveStatus: string;onAppearance():void;onHome():void }) {
   const name = useAppStore(s => s.projectName); const setName = useAppStore(s => s.setProjectName); const active = useAppStore(s => s.activeTab); const setActive = useAppStore(s => s.setActiveTab); const schema = useAppStore(s => s.schema); const newProject = useAppStore(s => s.newProject); const undo = useAppStore(s => s.undo); const redo = useAppStore(s => s.redo); const past = useAppStore(s => s.past); const future = useAppStore(s => s.future); const notify = useAppStore(s => s.notify); const toProject = useAppStore(s => s.toProject); const loadProject = useAppStore(s => s.loadProject)
   const [showProjects, setShowProjects] = useState(false); const importRef = useRef<HTMLInputElement>(null)
   const {showSource,showSql,sourceWidth,inspectorWidth,sqlHeight}=usePreferences(state=>state.panels);const setPanels=usePreferences(state=>state.setPanels)
@@ -82,6 +89,7 @@ const Workspace=memo(function Workspace({ saveStatus,onAppearance }: { saveStatu
   const hasDiagram=(active==='design'||active==='analyze')&&schema.tables.length>0
   const dispatchDiagram=(action:string)=>window.dispatchEvent(new CustomEvent('schemagrid:diagram-command',{detail:action}))
   const commands:StudioCommand[]=[
+    {id:'home',label:'Go to homepage',group:'Workspace',run:onHome},
     {id:'create',label:'Create Project',group:'Projects',run:()=>{if(confirm('Start a new project? Save or export your current project first.'))newProject()}},
     {id:'open',label:'Open Project',group:'Projects',run:()=>setShowProjects(true)}, {id:'save',label:'Save Project',group:'Projects',run:()=>void save()},
     {id:'generate',label:'Generate Schema',group:'Workspace',disabled:!useAppStore.getState().jsonInput.trim()||layoutPending,run:()=>useAppStore.getState().generate()},
@@ -101,7 +109,7 @@ const Workspace=memo(function Workspace({ saveStatus,onAppearance }: { saveStatu
   const tabs = [['design', 'Design', Network], ['explain', 'Explain', Sparkles], ['analyze', 'Analyze', ShieldAlert], ['compare', 'Compare', GitCompareArrows]] as const
   return <div className={`app-shell ${focusMode?'focus-mode':''}`}>
     <header className="topbar">
-      <div className="topbar-start"><Brand/><span className="topbar-slash" aria-hidden="true">/</span><input className="project-name" value={name} onChange={e => setName(e.target.value)} aria-label="Project name" spellCheck={false}/><span className={`save-indicator ${saveStatus === 'Save failed' ? 'failed' : ''}`} title="Automatic browser storage"><span aria-hidden="true"/>{saveStatus}</span></div>
+      <div className="topbar-start"><Brand onHome={onHome}/><span className="topbar-slash" aria-hidden="true">/</span><input className="project-name" value={name} onChange={e => setName(e.target.value)} aria-label="Project name" spellCheck={false}/><span className={`save-indicator ${saveStatus === 'Save failed' ? 'failed' : ''}`} title="Automatic browser storage"><span aria-hidden="true"/>{saveStatus}</span></div>
       <nav className="workspace-tabs" aria-label="Workspace views" role="tablist" onKeyDown={event => { if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return; const items = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role=tab]')]; const index = items.indexOf(document.activeElement as HTMLButtonElement); const next = items[(index + (event.key === 'ArrowRight' ? 1 : -1) + items.length) % items.length]; next.focus(); next.click(); event.preventDefault() }}>{tabs.map(([id, label, Icon]) => <button key={id} role="tab" aria-selected={active === id} aria-controls={`workspace-${id}`} tabIndex={active === id ? 0 : -1} onClick={() => {setFocusMode(false);setActive(id)}} className={active === id ? 'active' : ''}><Icon size={15} aria-hidden="true"/>{label}{id === 'analyze' && schema.tables.length > 0 && <span className="tab-dot" aria-hidden="true"/>}</button>)}</nav>
       <div className="topbar-actions">
         <div className="panel-toggles">{active === 'design' && <button className="panel-chip" aria-label="Toggle JSON source" aria-pressed={showSource} onClick={() => setShowSource(!showSource)}><Braces size={14} aria-hidden="true"/>JSON</button>}<button className="panel-chip" aria-label="Toggle SQL output" aria-pressed={showSql} onClick={() => setShowSql(!showSql)}><TerminalSquare size={14} aria-hidden="true"/>SQL</button></div>

@@ -134,6 +134,24 @@ async function executePostgres(sql: string) {
 }
 function parseMysql(sql: string) { const parser = new Parser(); for (const statement of statements(sql)) expect(() => parser.astify(statement, { database: 'MySQL' }), statement).not.toThrow() }
 
+test('built homepage resumes the same workspace after returning home', async ({ page }) => {
+  const audit = await watch(page)
+  await page.goto('/')
+  await expect(page.getByText('Local-first · No account', { exact: true })).toHaveCount(0)
+  await page.getByRole('button', { name: /explore an example/i }).click()
+  await settled(page, 6)
+  await page.getByRole('textbox', { name: 'Project name', exact: true }).fill('Production home navigation')
+  await page.getByRole('button', { name: 'SchemaGrid — Back to home', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Resume project', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: 'Resume project', exact: true }).click()
+  await expect(page.getByRole('textbox', { name: 'Project name', exact: true })).toHaveValue('Production home navigation')
+  await settled(page, 6)
+  await page.reload()
+  await expect(page.getByRole('textbox', { name: 'Project name', exact: true })).toHaveValue('Production home navigation')
+  await settled(page, 6)
+  clean(audit)
+})
+
 test('serves the build like Netlify: security headers, immutable assets, real 404s', async ({ request }) => {
   const index = await request.get('/')
   expect(index.status()).toBe(200); expect(index.headers()['content-type']).toContain('text/html')

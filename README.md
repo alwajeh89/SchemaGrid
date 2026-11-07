@@ -10,8 +10,8 @@ SchemaGrid turns JSON into a relational database design. It infers tables, colum
 - **SQL generation.** PostgreSQL and MySQL DDL with dialect-specific types, quoted and length-bounded identifiers, constraints, indexes and foreign keys. Constraints that the target database would reject are left out, with a warning in the SQL file.
 - **Explain, Analyze and Compare.** Explanations for each inference, a design analyzer with previewed safe fixes, and a comparison of saved versions (tables, columns, constraints, renames).
 - **Projects.** Autosave and saved projects in the browser's IndexedDB, plus import and export of project files (JSON).
-- **Exports.** `.sql` files, project JSON, and the full diagram as SVG or PNG.
-- **Interface.** Four themes (Graphite Pro, Midnight Blue, Light Studio, Developer Studio), a command palette (Ctrl+K), keyboard-accessible controls, and layouts for desktop, tablet and phone widths.
+- **Exports.** `.sql` files, project JSON, and the full diagram as SVG or PNG. Diagram preparation and rendering run in a background worker, with progress, cancellation and a 60-second limit. Large PNGs offer an explicit lower-resolution option.
+- **Interface.** Four themes (Graphite Pro, Midnight Blue, Light Studio, Developer Studio), a command palette (Ctrl+K), keyboard-accessible controls, and layouts for desktop, tablet and phone widths. Click the SchemaGrid logo to save the working session and return home, then choose Resume project to continue.
 
 ## Technology
 

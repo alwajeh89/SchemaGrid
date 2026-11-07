@@ -1,12 +1,48 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createDiagramSvg, diagramBounds, exportFullDiagram, lowerResolutionPlan, pngPlan } from '../features/erd-editor/exportDiagram'
+import { createDiagramSvg, diagramBounds, exportFullDiagram, lowerResolutionPlan, pngPlan, DIAGRAM_EXPORT_TIMEOUT_MS } from '../features/erd-editor/exportDiagram'
 import { prepareSchemaRouting } from '../features/erd-editor/routing'
 import { prepareRelationshipVisuals } from '../features/erd-editor/diagramVisuals'
 import { stressProject } from '../../e2e/fixtures/stress'
 
 const snapshot=()=>{const schema=stressProject(5).schema;return {schema,routing:prepareSchemaRouting(schema.tables,schema.relationships,'balanced',24),dark:true,relationshipLabels:true}}
-afterEach(()=>{vi.restoreAllMocks();vi.unstubAllGlobals()})
+afterEach(()=>{vi.useRealTimers();vi.restoreAllMocks();vi.unstubAllGlobals()})
 describe('bounded vector and PNG export',()=>{
+  it('avoids retaining raster commands for SVG and SVG text for PNG',async()=>{
+    const source=snapshot(), full=await createDiagramSvg(source)
+    const vector=await createDiagramSvg(source,{raster:false}), raster=await createDiagramSvg(source,{vector:false})
+    expect(vector.svg).toBe(full.svg);expect(vector.commands).toEqual([])
+    expect(raster.svg).toBe('');expect(raster.commands).toEqual(full.commands)
+    expect(vector.bounds).toEqual(raster.bounds)
+  })
+  it('cancels preparation inside a single table with thousands of columns',async()=>{
+    const source=snapshot();source.schema.relationships=[];source.schema.tables=source.schema.tables.slice(0,1)
+    const column=source.schema.tables[0].columns[0]
+    source.schema.tables[0].columns=Array.from({length:4000},(_,index)=>({...column,id:`dense-${index}`,name:`field_${index}`}))
+    source.routing=prepareSchemaRouting(source.schema.tables,[],'balanced',24)
+    const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),5)
+    try {await expect(createDiagramSvg(source,{signal:controller.signal,raster:false})).rejects.toMatchObject({name:'AbortError'})}
+    finally {clearTimeout(timer)}
+  })
+  it('terminates an unresponsive preparation worker within its budget and releases the export lock',async()=>{
+    vi.useFakeTimers()
+    const terminate=vi.fn()
+    class UnresponsiveWorker {postMessage(){};terminate=terminate}
+    vi.stubGlobal('Worker',UnresponsiveWorker)
+    const pending=exportFullDiagram(snapshot(),'svg','timeout')
+    const assertion=expect(pending).rejects.toThrow(/60-second budget/)
+    await vi.advanceTimersByTimeAsync(DIAGRAM_EXPORT_TIMEOUT_MS+10);await assertion
+    expect(terminate).toHaveBeenCalledTimes(1)
+    vi.stubGlobal('Worker',undefined);vi.useRealTimers()
+    const controller=new AbortController();controller.abort()
+    await expect(exportFullDiagram(snapshot(),'svg','retry',{signal:controller.signal})).rejects.toMatchObject({name:'AbortError'})
+  })
+  it('cleans up workers when posting the snapshot fails',async()=>{
+    const terminate=vi.fn()
+    class FailedWorker {postMessage(){throw new DOMException('Could not copy diagram','DataCloneError')};terminate=terminate}
+    vi.stubGlobal('Worker',FailedWorker)
+    await expect(exportFullDiagram(snapshot(),'svg','failed')).rejects.toMatchObject({name:'DataCloneError'})
+    expect(terminate).toHaveBeenCalledTimes(1)
+  })
   it('writes every table, field and canonical route as genuine SVG without DOM cloning',async()=>{
     const source=snapshot();const before=structuredClone(source.schema);const {svg,bounds}=await createDiagramSvg(source)
     const doc=new DOMParser().parseFromString(svg,'image/svg+xml')

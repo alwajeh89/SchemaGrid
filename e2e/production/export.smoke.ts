@@ -41,7 +41,7 @@ test('built production worker exports valid complete PNG/SVG and releases resour
   const before=await projectState(page)
   await page.evaluate(()=>{
     const audit={started:0,terminated:0,liveImageUrls:new Set<string>()};(window as unknown as {exportAudit:typeof audit}).exportAudit=audit
-    const NativeWorker=Worker;window.Worker=class extends NativeWorker{private png:boolean;constructor(url:string|URL,options?:WorkerOptions){super(url,options);this.png=String(url).includes('png.worker');if(this.png)audit.started++}terminate(){if(this.png)audit.terminated++;super.terminate()}}
+    const NativeWorker=Worker;window.Worker=class extends NativeWorker{private png:boolean;constructor(url:string|URL,options?:WorkerOptions){super(url,options);this.png=String(url).includes('diagram-export.worker');if(this.png)audit.started++}terminate(){if(this.png)audit.terminated++;super.terminate()}}
     const create=URL.createObjectURL.bind(URL),revoke=URL.revokeObjectURL.bind(URL);URL.createObjectURL=blob=>{const url=create(blob);if(blob instanceof Blob&&blob.type.startsWith('image/'))audit.liveImageUrls.add(url);return url};URL.revokeObjectURL=url=>{audit.liveImageUrls.delete(url);revoke(url)}
   })
   let pngDimensions:{width:number;height:number}|undefined
@@ -51,7 +51,7 @@ test('built production worker exports valid complete PNG/SVG and releases resour
     await expect(menu.getByRole('button',{name:/PNG · full diagram/})).toBeEnabled();await menu.locator('summary').click()
   }
   expect(await projectState(page)).toEqual(before)
-  const audit=await page.evaluate(()=>{const audit=(window as unknown as {exportAudit:{started:number;terminated:number;liveImageUrls:Set<string>}}).exportAudit;return {started:audit.started,terminated:audit.terminated,liveUrls:audit.liveImageUrls.size}});expect(audit).toEqual({started:1,terminated:1,liveUrls:0})
+  const audit=await page.evaluate(()=>{const audit=(window as unknown as {exportAudit:{started:number;terminated:number;liveImageUrls:Set<string>}}).exportAudit;return {started:audit.started,terminated:audit.terminated,liveUrls:audit.liveImageUrls.size}});expect(audit).toEqual({started:2,terminated:2,liveUrls:0})
   expect(external).toEqual([])
   expect(errors).toEqual([])
 })
