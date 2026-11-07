@@ -1,0 +1,6 @@
+# Used when Netlify builds the site itself. A drag-and-drop deploy uploads dist/ as it is; its
+# response headers come from dist/_headers (source: public/_headers). The app has no client-side
+# routes, so no SPA redirect is configured.
+[build]
+  command = "npm run build"
+  publish = "dist"

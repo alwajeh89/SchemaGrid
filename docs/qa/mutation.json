@@ -1,0 +1,199 @@
+{
+  "recordedAt": "2026-10-23T11:46:46.942Z",
+  "codeState": "final release code (2026-10-23), QA_SCALE 0.3",
+  "applied": 24,
+  "killed": 23,
+  "score": 0.958,
+  "firstRoundKilled": 22,
+  "equivalent": [
+    "M20 routes may cross table bodies"
+  ],
+  "adjustedScore": "23/23 non-equivalent mutations killed",
+  "sourcesVerified": "src byte-identical to the pre-run copy after every run (diff -r)",
+  "m20Analysis": {
+    "recordedAt": "2026-10-22",
+    "verdict": "equivalent",
+    "evidence": [
+      "Code analysis: stubs are checked against other tables and point away from their own table; fan elbows are validated against every table; the A* grid excludes points inside obstacles and edges crossing obstacles in its region; compaction only removes collinear points.",
+      "Empirical: the guard was replaced by a throw; unit suite (199 passed, 2 skipped) and geometry and export tiers (14 passed) never reached it. routing.ts restored and verified byte-identical with cmp."
+    ],
+    "kept": "The guard stays as a safety net."
+  },
+  "previousCampaign": {
+    "recordedAt": "2026-10-22T17:10:34.200Z",
+    "applied": 22,
+    "killed": 21,
+    "firstRoundKilled": 18
+  },
+  "results": [
+    {
+      "name": "M01 nullable always false",
+      "file": "src/features/schema-inference/infer.ts",
+      "status": "killed",
+      "ms": 3033,
+      "killedBy": "FAIL  src/tests/qa/inference.property.test.ts > JSON inference — generated > maps observed values to the documented SQL types and nullability"
+    },
+    {
+      "name": "M02 date regex unanchored",
+      "file": "src/features/schema-inference/infer.ts",
+      "status": "killed",
+      "ms": 3157,
+      "killedBy": "FAIL  src/tests/qa/inference.property.test.ts > JSON inference — generated > maps observed values to the documented SQL types and nullability"
+    },
+    {
+      "name": "M03 int32 boundary off by one",
+      "file": "src/features/schema-inference/infer.ts",
+      "status": "killed",
+      "ms": 5360,
+      "killedBy": "FAIL  src/tests/qa/inference.property.test.ts > JSON inference — generated > maps observed values to the documented SQL types and nullability"
+    },
+    {
+      "name": "M04 key uniqueness ignored",
+      "file": "src/features/schema-inference/infer.ts",
+      "status": "killed",
+      "ms": 3468,
+      "killedBy": "FAIL  src/tests/qa/inference.property.test.ts > JSON inference — generated > uses an identifier as the key only when its values are present, unique and key-typed"
+    },
+    {
+      "name": "M05 null-only fields dropped (QA-001 reverted)",
+      "file": "src/features/schema-inference/infer.ts",
+      "status": "killed",
+      "ms": 2831,
+      "killedBy": "FAIL  src/tests/qa/inference.property.test.ts > JSON inference — generated > never silently drops a field"
+    },
+    {
+      "name": "M06 NOT NULL inverted",
+      "file": "src/features/sql-generator/generate.ts",
+      "status": "killed",
+      "ms": 5142,
+      "killedBy": "FAIL  src/tests/qa/sqlLive.property.test.ts > SQL generation — live PostgreSQL (PGlite) > executes generated DDL for arbitrary editor schemas and matches the catalog"
+    },
+    {
+      "name": "M07 PostgreSQL quote escape broken",
+      "file": "src/features/sql-generator/generate.ts",
+      "status": "killed",
+      "ms": 3344,
+      "killedBy": "FAIL  src/tests/qa/sql.property.test.ts > SQL generation — generated > quotes every identifier reversibly in both dialects"
+    },
+    {
+      "name": "M08 FK type check removed",
+      "file": "src/features/sql-generator/generate.ts",
+      "status": "killed",
+      "ms": 5161,
+      "killedBy": "FAIL  src/tests/qa/sql.property.test.ts > SQL generation — generated > emits exactly the tables, keys and foreign keys the documented rules allow, in dependency-safe order"
+    },
+    {
+      "name": "M09 PostgreSQL identifier limit 64",
+      "file": "src/features/sql-generator/generate.ts",
+      "status": "killed",
+      "ms": 3779,
+      "killedBy": "FAIL  src/tests/qa/sql.property.test.ts > SQL generation — generated > keeps generated identifiers within dialect limits, unique and deterministic"
+    },
+    {
+      "name": "M10 JSON keys considered indexable",
+      "file": "src/features/sql-generator/generate.ts",
+      "status": "killed",
+      "ms": 32873,
+      "killedBy": "FAIL  src/tests/qa/sqlLive.property.test.ts > SQL generation — live PostgreSQL (PGlite) > executes generated DDL after random inspector edits"
+    },
+    {
+      "name": "M11 composite-key reference allowed (QA-003 reverted)",
+      "file": "src/models/schema.ts",
+      "status": "killed",
+      "ms": 3906,
+      "killedBy": "FAIL  src/tests/qa/sql.property.test.ts > SQL generation — generated > emits exactly the tables, keys and foreign keys the documented rules allow, in dependency-safe order"
+    },
+    {
+      "name": "M12 deleteColumn keeps stale relationships",
+      "file": "src/features/schema-inspector/operations.ts",
+      "status": "killed",
+      "ms": 14512,
+      "killedBy": "FAIL  src/tests/qa/editing.property.test.ts > Schema editing — generated > keeps the canonical model valid through random operation sequences"
+    },
+    {
+      "name": "M13 table names case-sensitive",
+      "file": "src/features/schema-inspector/operations.ts",
+      "status": "killed",
+      "ms": 5989,
+      "killedBy": "FAIL  src/tests/qa/editing.property.test.ts > Schema editing — generated > keeps the canonical model valid through random operation sequences"
+    },
+    {
+      "name": "M14 PK may stay nullable",
+      "file": "src/features/schema-inspector/operations.ts",
+      "status": "killed",
+      "ms": 6154,
+      "killedBy": "FAIL  src/tests/qa/editing.property.test.ts > Schema editing — generated > keeps the canonical model valid through random operation sequences"
+    },
+    {
+      "name": "M15 missing primary key undetected",
+      "file": "src/features/analyzer/analyze.ts",
+      "status": "killed",
+      "ms": 4043,
+      "killedBy": "FAIL  src/tests/qa/analysis.property.test.ts > Analyze — generated > detects each injected structural defect"
+    },
+    {
+      "name": "M16 FK type mismatch undetected",
+      "file": "src/features/analyzer/analyze.ts",
+      "status": "killed",
+      "ms": 5945,
+      "killedBy": "FAIL  src/tests/qa/analysis.property.test.ts > Analyze — generated > detects each injected structural defect"
+    },
+    {
+      "name": "M17 renames reported as nothing",
+      "file": "src/features/compare/compare.ts",
+      "status": "killed",
+      "ms": 5487,
+      "killedBy": "FAIL  src/tests/qa/analysis.property.test.ts > Compare and explain — generated > describes each editor operation with the expected change"
+    },
+    {
+      "name": "M18 duplicate column names accepted on import",
+      "file": "src/features/project-manager/persistence.ts",
+      "status": "killed",
+      "ms": 3629,
+      "killedBy": "FAIL  src/tests/qa/persistence.property.test.ts > Project persistence — generated > rejects every corrupted or unsupported project with a clear error and never returns partial data"
+    },
+    {
+      "name": "M19 fan pitch without symbol clearance",
+      "file": "src/features/erd-editor/routing.ts",
+      "status": "killed",
+      "ms": 142954,
+      "killedBy": "FAIL  src/tests/highDegree.test.ts > adaptive shared-field fan-out > keeps 5 same-side references on the PK row with distinct outside markers"
+    },
+    {
+      "name": "M20 routes may cross table bodies",
+      "file": "src/features/erd-editor/routing.ts",
+      "status": "survived",
+      "ms": 89902
+    },
+    {
+      "name": "M21 no corridor reservation for hubs",
+      "file": "src/features/erd-editor/layout.ts",
+      "status": "killed",
+      "ms": 103197,
+      "killedBy": "FAIL  src/tests/erdEngine.test.ts > fully visible relationships: one central key referenced many times > reserves routing corridors around busy tables only, growing with the number of references"
+    },
+    {
+      "name": "M22 dependent minimum inferred from FK",
+      "file": "src/features/erd-editor/relationshipNotation.ts",
+      "status": "killed",
+      "ms": 81106,
+      "killedBy": "FAIL  src/tests/qa/geometry.property.test.ts > ERD geometry — generated > draws Crow's Foot notation that matches the confirmed semantics"
+    },
+    {
+      "name": "M23 self-referencing column emitted (QA-009 reverted)",
+      "file": "src/features/sql-generator/generate.ts",
+      "status": "killed",
+      "ms": 6267,
+      "killedBy": "FAIL  src/tests/qa/sql.property.test.ts > SQL generation — generated > emits exactly the tables, keys and foreign keys the documented rules allow, in dependency-safe order"
+    },
+    {
+      "name": "M24 padded arrangement kept even when worse",
+      "file": "src/features/erd-editor/geometry.ts",
+      "status": "killed",
+      "ms": 108348,
+      "killedBy": "FAIL  src/tests/erdEngine.test.ts > fully visible relationships: one central key referenced many times > keeps the padded arrangement of a 40-reference hub only when it beats the default one",
+      "firstRound": "survived",
+      "note": "killed after test hardening: new erdEngine test asserts the padded arrangement is kept only when it beats the default one"
+    }
+  ]
+}

@@ -1,0 +1,658 @@
+{
+  "generatedAt": "2026-10-22T21:11:46.263Z",
+  "total": {
+    "properties": 53,
+    "executed": 16128,
+    "failed": 0
+  },
+  "families": {
+    "Import and export": {
+      "properties": 4,
+      "executed": 800,
+      "passed": 800,
+      "failed": 0,
+      "ms": 63844
+    },
+    "SQL live PostgreSQL": {
+      "properties": 3,
+      "executed": 800,
+      "passed": 800,
+      "failed": 0,
+      "ms": 32417
+    },
+    "Schema editing": {
+      "properties": 3,
+      "executed": 1400,
+      "passed": 1400,
+      "failed": 0,
+      "ms": 2690
+    },
+    "SQL generation": {
+      "properties": 8,
+      "executed": 2900,
+      "passed": 2900,
+      "failed": 0,
+      "ms": 2054
+    },
+    "Project persistence": {
+      "properties": 5,
+      "executed": 1300,
+      "passed": 1300,
+      "failed": 0,
+      "ms": 830
+    },
+    "JSON inference": {
+      "properties": 8,
+      "executed": 3200,
+      "passed": 3200,
+      "failed": 0,
+      "ms": 517
+    },
+    "Explain, analyze and compare": {
+      "properties": 8,
+      "executed": 2200,
+      "passed": 2200,
+      "failed": 0,
+      "ms": 527
+    },
+    "UI state and workflows": {
+      "properties": 4,
+      "executed": 710,
+      "passed": 710,
+      "failed": 0,
+      "ms": 311
+    },
+    "ERD geometry and routing": {
+      "properties": 10,
+      "executed": 2818,
+      "passed": 2818,
+      "failed": 0,
+      "ms": 278850
+    }
+  },
+  "properties": [
+    {
+      "family": "Import and export",
+      "name": "export svg valid and complete",
+      "runs": 300,
+      "skipped": 0,
+      "seed": 998405533,
+      "path": null,
+      "ms": 62069,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:09.027Z"
+    },
+    {
+      "family": "Import and export",
+      "name": "export svg escapes untrusted names",
+      "runs": 150,
+      "skipped": 0,
+      "seed": -768404761,
+      "path": null,
+      "ms": 1517,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:10.553Z"
+    },
+    {
+      "family": "Import and export",
+      "name": "export png plan limits",
+      "runs": 300,
+      "skipped": 0,
+      "seed": -412990359,
+      "path": null,
+      "ms": 49,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:10.606Z"
+    },
+    {
+      "family": "Import and export",
+      "name": "export refuses incomplete diagrams",
+      "runs": 50,
+      "skipped": 0,
+      "seed": -857712564,
+      "path": null,
+      "ms": 209,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:10.816Z"
+    },
+    {
+      "family": "SQL live PostgreSQL",
+      "name": "live pg editor schemas",
+      "runs": 350,
+      "skipped": 0,
+      "seed": -1517409987,
+      "path": null,
+      "ms": 14796,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:27.302Z"
+    },
+    {
+      "family": "SQL live PostgreSQL",
+      "name": "live pg inferred schemas",
+      "runs": 250,
+      "skipped": 0,
+      "seed": -454456121,
+      "path": null,
+      "ms": 9220,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:36.526Z"
+    },
+    {
+      "family": "SQL live PostgreSQL",
+      "name": "live pg edited schemas",
+      "runs": 200,
+      "skipped": 0,
+      "seed": 13458473,
+      "path": null,
+      "ms": 8401,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:44.931Z"
+    },
+    {
+      "family": "Schema editing",
+      "name": "editing random sequences",
+      "runs": 450,
+      "skipped": 0,
+      "seed": 1876517364,
+      "path": null,
+      "ms": 2413,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:47.848Z"
+    },
+    {
+      "family": "Schema editing",
+      "name": "editing inverse operations",
+      "runs": 500,
+      "skipped": 0,
+      "seed": -2080400557,
+      "path": null,
+      "ms": 74,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:47.923Z"
+    },
+    {
+      "family": "Schema editing",
+      "name": "editing rejections",
+      "runs": 450,
+      "skipped": 0,
+      "seed": 490072409,
+      "path": null,
+      "ms": 203,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:48.127Z"
+    },
+    {
+      "family": "SQL generation",
+      "name": "sql identifier quoting round-trip",
+      "runs": 500,
+      "skipped": 0,
+      "seed": 101057831,
+      "path": null,
+      "ms": 24,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:48.444Z"
+    },
+    {
+      "family": "SQL generation",
+      "name": "sql structural oracle",
+      "runs": 500,
+      "skipped": 0,
+      "seed": 1213407484,
+      "path": null,
+      "ms": 430,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:48.877Z"
+    },
+    {
+      "family": "SQL generation",
+      "name": "sql identifier limits",
+      "runs": 400,
+      "skipped": 0,
+      "seed": -647514714,
+      "path": null,
+      "ms": 659,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:49.537Z"
+    },
+    {
+      "family": "SQL generation",
+      "name": "sql default sanitization",
+      "runs": 300,
+      "skipped": 0,
+      "seed": -1486239221,
+      "path": null,
+      "ms": 32,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:49.571Z"
+    },
+    {
+      "family": "SQL generation",
+      "name": "sql mysql text defaults are expressions",
+      "runs": 200,
+      "skipped": 0,
+      "seed": -1233091741,
+      "path": null,
+      "ms": 10,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:49.582Z"
+    },
+    {
+      "family": "SQL generation",
+      "name": "sql mysql parses",
+      "runs": 400,
+      "skipped": 0,
+      "seed": -361734237,
+      "path": null,
+      "ms": 375,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:49.958Z"
+    },
+    {
+      "family": "SQL generation",
+      "name": "sql postgresql parses",
+      "runs": 300,
+      "skipped": 0,
+      "seed": 233891041,
+      "path": null,
+      "ms": 365,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:50.324Z"
+    },
+    {
+      "family": "SQL generation",
+      "name": "sql deterministic and pure",
+      "runs": 300,
+      "skipped": 0,
+      "seed": 1427285534,
+      "path": null,
+      "ms": 159,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:50.485Z"
+    },
+    {
+      "family": "Project persistence",
+      "name": "persistence round-trip",
+      "runs": 200,
+      "skipped": 0,
+      "seed": 1916709088,
+      "path": null,
+      "ms": 159,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:50.927Z"
+    },
+    {
+      "family": "Project persistence",
+      "name": "persistence rejects corruption",
+      "runs": 400,
+      "skipped": 0,
+      "seed": 1493548213,
+      "path": null,
+      "ms": 575,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:51.504Z"
+    },
+    {
+      "family": "Project persistence",
+      "name": "persistence rejects non-projects",
+      "runs": 300,
+      "skipped": 0,
+      "seed": 1784769992,
+      "path": null,
+      "ms": 21,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:51.526Z"
+    },
+    {
+      "family": "Project persistence",
+      "name": "persistence prototype keys",
+      "runs": 100,
+      "skipped": 0,
+      "seed": 1816891166,
+      "path": null,
+      "ms": 49,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:51.576Z"
+    },
+    {
+      "family": "Project persistence",
+      "name": "persistence preferences recovery",
+      "runs": 300,
+      "skipped": 0,
+      "seed": -252465127,
+      "path": null,
+      "ms": 26,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:51.604Z"
+    },
+    {
+      "family": "JSON inference",
+      "name": "inference deterministic",
+      "runs": 400,
+      "skipped": 0,
+      "seed": 1440373662,
+      "path": null,
+      "ms": 87,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:51.902Z"
+    },
+    {
+      "family": "JSON inference",
+      "name": "inference input immutable",
+      "runs": 200,
+      "skipped": 0,
+      "seed": 487564220,
+      "path": null,
+      "ms": 14,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:51.917Z"
+    },
+    {
+      "family": "JSON inference",
+      "name": "inference structural invariants",
+      "runs": 600,
+      "skipped": 0,
+      "seed": -474788888,
+      "path": null,
+      "ms": 138,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:52.056Z"
+    },
+    {
+      "family": "JSON inference",
+      "name": "inference no silent field loss",
+      "runs": 600,
+      "skipped": 0,
+      "seed": -397777821,
+      "path": null,
+      "ms": 42,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:52.099Z"
+    },
+    {
+      "family": "JSON inference",
+      "name": "inference type and nullability oracle",
+      "runs": 400,
+      "skipped": 0,
+      "seed": 1563085946,
+      "path": null,
+      "ms": 46,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:52.146Z"
+    },
+    {
+      "family": "JSON inference",
+      "name": "inference explicit key rule",
+      "runs": 400,
+      "skipped": 0,
+      "seed": 1915139995,
+      "path": null,
+      "ms": 24,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:52.171Z"
+    },
+    {
+      "family": "JSON inference",
+      "name": "inference provenance explainable",
+      "runs": 300,
+      "skipped": 0,
+      "seed": 1294474508,
+      "path": null,
+      "ms": 79,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:52.251Z"
+    },
+    {
+      "family": "JSON inference",
+      "name": "inference to project and SQL",
+      "runs": 300,
+      "skipped": 0,
+      "seed": -936641511,
+      "path": null,
+      "ms": 87,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:52.338Z"
+    },
+    {
+      "family": "Explain, analyze and compare",
+      "name": "analyze total and well-formed",
+      "runs": 300,
+      "skipped": 0,
+      "seed": 125820920,
+      "path": null,
+      "ms": 93,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:52.653Z"
+    },
+    {
+      "family": "Explain, analyze and compare",
+      "name": "analyze detects injected defects",
+      "runs": 300,
+      "skipped": 0,
+      "seed": 728845887,
+      "path": null,
+      "ms": 22,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:52.676Z"
+    },
+    {
+      "family": "Explain, analyze and compare",
+      "name": "analyze inferred schemas are structurally clean",
+      "runs": 300,
+      "skipped": 0,
+      "seed": 1657628421,
+      "path": null,
+      "ms": 34,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:52.712Z"
+    },
+    {
+      "family": "Explain, analyze and compare",
+      "name": "analyze auto-fix safe and idempotent",
+      "runs": 300,
+      "skipped": 0,
+      "seed": 995291411,
+      "path": null,
+      "ms": 140,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:52.852Z"
+    },
+    {
+      "family": "Explain, analyze and compare",
+      "name": "compare identity and purity",
+      "runs": 200,
+      "skipped": 0,
+      "seed": 1802209252,
+      "path": null,
+      "ms": 35,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:52.889Z"
+    },
+    {
+      "family": "Explain, analyze and compare",
+      "name": "compare symmetry",
+      "runs": 200,
+      "skipped": 0,
+      "seed": -1633749450,
+      "path": null,
+      "ms": 19,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:52.909Z"
+    },
+    {
+      "family": "Explain, analyze and compare",
+      "name": "compare reflects operations",
+      "runs": 300,
+      "skipped": 0,
+      "seed": 1510532156,
+      "path": null,
+      "ms": 20,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:52.930Z"
+    },
+    {
+      "family": "Explain, analyze and compare",
+      "name": "explain provenance after edits",
+      "runs": 300,
+      "skipped": 0,
+      "seed": -137286484,
+      "path": null,
+      "ms": 164,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:53.095Z"
+    },
+    {
+      "family": "UI state and workflows",
+      "name": "store history model",
+      "runs": 300,
+      "skipped": 0,
+      "seed": -1417252005,
+      "path": null,
+      "ms": 226,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:53.950Z"
+    },
+    {
+      "family": "UI state and workflows",
+      "name": "theme and panel changes are isolated",
+      "runs": 200,
+      "skipped": 0,
+      "seed": -2100526843,
+      "path": null,
+      "ms": 57,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:54.008Z"
+    },
+    {
+      "family": "UI state and workflows",
+      "name": "generate rejects invalid json",
+      "runs": 150,
+      "skipped": 0,
+      "seed": 1236756733,
+      "path": null,
+      "ms": 7,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:54.017Z"
+    },
+    {
+      "family": "UI state and workflows",
+      "name": "generate from valid json",
+      "runs": 60,
+      "skipped": 0,
+      "seed": 775126122,
+      "path": null,
+      "ms": 21,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:08:54.038Z"
+    },
+    {
+      "family": "ERD geometry and routing",
+      "name": "geometry routing invariants",
+      "runs": 900,
+      "skipped": 0,
+      "seed": -1454410304,
+      "path": null,
+      "ms": 115925,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:09:02.329Z"
+    },
+    {
+      "family": "ERD geometry and routing",
+      "name": "geometry translation invariance",
+      "runs": 300,
+      "skipped": 0,
+      "seed": -494284038,
+      "path": null,
+      "ms": 31953,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:09:34.287Z"
+    },
+    {
+      "family": "ERD geometry and routing",
+      "name": "geometry auto layout",
+      "runs": 350,
+      "skipped": 0,
+      "seed": -1663706530,
+      "path": null,
+      "ms": 61061,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:10:35.340Z"
+    },
+    {
+      "family": "ERD geometry and routing",
+      "name": "geometry auto layout deterministic",
+      "runs": 100,
+      "skipped": 0,
+      "seed": 99535680,
+      "path": null,
+      "ms": 9746,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:10:45.090Z"
+    },
+    {
+      "family": "ERD geometry and routing",
+      "name": "geometry high-degree hubs",
+      "runs": 60,
+      "skipped": 0,
+      "seed": -12384898,
+      "path": null,
+      "ms": 37492,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:11:22.587Z"
+    },
+    {
+      "family": "ERD geometry and routing",
+      "name": "geometry make room",
+      "runs": 300,
+      "skipped": 0,
+      "seed": -1786881388,
+      "path": null,
+      "ms": 7107,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:11:29.696Z"
+    },
+    {
+      "family": "ERD geometry and routing",
+      "name": "geometry drag preview",
+      "runs": 300,
+      "skipped": 0,
+      "seed": 1946530181,
+      "path": null,
+      "ms": 3526,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:11:33.223Z"
+    },
+    {
+      "family": "ERD geometry and routing",
+      "name": "geometry safe drop",
+      "runs": 200,
+      "skipped": 0,
+      "seed": 413426511,
+      "path": null,
+      "ms": 8,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:11:33.232Z"
+    },
+    {
+      "family": "ERD geometry and routing",
+      "name": "geometry crows foot semantics",
+      "runs": 300,
+      "skipped": 0,
+      "seed": 512108198,
+      "path": null,
+      "ms": 60,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:11:33.294Z"
+    },
+    {
+      "family": "ERD geometry and routing",
+      "name": "geometry large diagrams",
+      "runs": 8,
+      "skipped": 0,
+      "seed": 409920520,
+      "path": null,
+      "ms": 11972,
+      "passed": true,
+      "recordedAt": "2026-10-22T21:11:45.267Z"
+    }
+  ]
+}

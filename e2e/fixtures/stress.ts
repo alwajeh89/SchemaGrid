@@ -1,0 +1,9 @@
+import type { SchemaProject } from '../../src/models/schema'
+
+export function stressProject(count: number): SchemaProject {
+  const provenance={jsonPath:'$',ruleId:'USER_CREATED',reason:'Benchmark fixture',explanation:'Dense deterministic FK fixture',confidence:'high' as const,warnings:[],alternatives:[],confirmed:true}
+  const timestamp='2026-10-14T00:00:00Z'; const columns=Math.ceil(Math.sqrt(count))
+  const tables=Array.from({length:count},(_,index)=>({id:`t${index}`,name:`entity_${index}`,position:{x:(index%columns)*420,y:Math.floor(index/columns)*380},indexes:[],provenance,columns:['id','parent_id','peer_id','name','description','created_at','active','amount'].map((name,column)=>({id:`t${index}_${name}`,name,dataType:column<3?'integer' as const:column===6?'boolean' as const:'string' as const,primaryKey:column===0,unique:column===0,nullable:column>2,provenance}))}))
+  const relationships=tables.flatMap((table,index)=>index===0?[]:[{id:`fk${index}`,name:`fk_${index}_parent`,sourceTableId:table.id,sourceColumnId:`${table.id}_parent_id`,targetTableId:`t${Math.floor((index-1)/2)}`,targetColumnId:`t${Math.floor((index-1)/2)}_id`,cardinality:'one-to-many' as const,provenance},...(index>1?[{id:`peer${index}`,name:`fk_${index}_peer`,sourceTableId:table.id,sourceColumnId:`${table.id}_peer_id`,targetTableId:`t${index-1}`,targetColumnId:`t${index-1}_id`,cardinality:'one-to-many' as const,provenance}]:[])])
+  return {format:'schemagrid-project',formatVersion:1,id:`stress-${count}`,name:`Stress ${count}`,jsonInput:'{}',dialect:'postgresql',snapshots:[],updatedAt:timestamp,diagram:{layoutDirection:'balanced',nodeSpacing:88,edgeClearance:24,relationshipLabels:true,grid:true},schema:{version:1,id:`schema-${count}`,name:`Stress ${count}`,tables,relationships,warnings:[],metadata:{createdAt:timestamp,updatedAt:timestamp,sourceHash:`stress-${count}`}}}
+}

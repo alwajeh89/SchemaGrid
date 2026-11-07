@@ -1,0 +1,14 @@
+# Netlify response headers. Vite copies this file into dist/, so it also applies to drag-and-drop
+# deploys. `npm run preview` serves dist/ with the same rules.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# Vite fingerprints every file in assets/ by content, so a changed file always gets a new name.
+# index.html keeps Netlify's default revalidation, so a new deploy is picked up on the next load.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable

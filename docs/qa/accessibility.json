@@ -1,0 +1,162 @@
+{
+  "recordedAt": "2026-10-24T14:41:10.982Z",
+  "tool": "axe-core 4.14.0",
+  "tags": [
+    "wcag2a",
+    "wcag2aa",
+    "wcag21a",
+    "wcag21aa"
+  ],
+  "results": [
+    {
+      "theme": "default",
+      "view": "welcome",
+      "ms": 153,
+      "violations": []
+    },
+    {
+      "theme": "graphite-pro",
+      "view": "appearance dialog",
+      "ms": 329,
+      "violations": []
+    },
+    {
+      "theme": "graphite-pro",
+      "view": "Design",
+      "ms": 522,
+      "violations": []
+    },
+    {
+      "theme": "graphite-pro",
+      "view": "Explain",
+      "ms": 247,
+      "violations": []
+    },
+    {
+      "theme": "graphite-pro",
+      "view": "Analyze",
+      "ms": 482,
+      "violations": []
+    },
+    {
+      "theme": "graphite-pro",
+      "view": "Compare",
+      "ms": 301,
+      "violations": []
+    },
+    {
+      "theme": "graphite-pro",
+      "view": "command palette",
+      "ms": 664,
+      "violations": []
+    },
+    {
+      "theme": "midnight-blue",
+      "view": "appearance dialog",
+      "ms": 1037,
+      "violations": []
+    },
+    {
+      "theme": "midnight-blue",
+      "view": "Design",
+      "ms": 855,
+      "violations": []
+    },
+    {
+      "theme": "midnight-blue",
+      "view": "Explain",
+      "ms": 498,
+      "violations": []
+    },
+    {
+      "theme": "midnight-blue",
+      "view": "Analyze",
+      "ms": 906,
+      "violations": []
+    },
+    {
+      "theme": "midnight-blue",
+      "view": "Compare",
+      "ms": 279,
+      "violations": []
+    },
+    {
+      "theme": "midnight-blue",
+      "view": "command palette",
+      "ms": 839,
+      "violations": []
+    },
+    {
+      "theme": "light-studio",
+      "view": "appearance dialog",
+      "ms": 1131,
+      "violations": []
+    },
+    {
+      "theme": "light-studio",
+      "view": "Design",
+      "ms": 601,
+      "violations": []
+    },
+    {
+      "theme": "light-studio",
+      "view": "Explain",
+      "ms": 321,
+      "violations": []
+    },
+    {
+      "theme": "light-studio",
+      "view": "Analyze",
+      "ms": 584,
+      "violations": []
+    },
+    {
+      "theme": "light-studio",
+      "view": "Compare",
+      "ms": 259,
+      "violations": []
+    },
+    {
+      "theme": "light-studio",
+      "view": "command palette",
+      "ms": 697,
+      "violations": []
+    },
+    {
+      "theme": "developer-studio",
+      "view": "appearance dialog",
+      "ms": 628,
+      "violations": []
+    },
+    {
+      "theme": "developer-studio",
+      "view": "Design",
+      "ms": 640,
+      "violations": []
+    },
+    {
+      "theme": "developer-studio",
+      "view": "Explain",
+      "ms": 333,
+      "violations": []
+    },
+    {
+      "theme": "developer-studio",
+      "view": "Analyze",
+      "ms": 654,
+      "violations": []
+    },
+    {
+      "theme": "developer-studio",
+      "view": "Compare",
+      "ms": 256,
+      "violations": []
+    },
+    {
+      "theme": "developer-studio",
+      "view": "command palette",
+      "ms": 664,
+      "violations": []
+    }
+  ]
+}

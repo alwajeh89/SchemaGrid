@@ -1,0 +1,48 @@
+{
+  "recordedAt": "2026-10-22T17:40:21.214Z",
+  "engine": "MySQL 8.4.11 (Docker image mysql:8.4, already present locally; isolated container schemagrid-qa-mysql, --memory 1g, no volumes, no published ports)",
+  "sqlMode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+  "charset": "utf8mb4 / utf8mb4_0900_ai_ci",
+  "qaScale": 2,
+  "properties": [
+    {
+      "family": "SQL live MySQL",
+      "name": "live mysql editor schemas",
+      "runs": 300,
+      "skipped": 0,
+      "seed": 1846924790,
+      "path": null,
+      "ms": 86887,
+      "passed": true,
+      "recordedAt": "2026-10-22T17:38:43.481Z"
+    },
+    {
+      "family": "SQL live MySQL",
+      "name": "live mysql inferred schemas",
+      "runs": 200,
+      "skipped": 0,
+      "seed": 793129688,
+      "path": null,
+      "ms": 46823,
+      "passed": true,
+      "recordedAt": "2026-10-22T17:39:30.307Z"
+    },
+    {
+      "family": "SQL live MySQL",
+      "name": "live mysql edited schemas",
+      "runs": 160,
+      "skipped": 0,
+      "seed": -1997745802,
+      "path": null,
+      "ms": 38361,
+      "passed": true,
+      "recordedAt": "2026-10-22T17:40:08.670Z"
+    }
+  ],
+  "targeted": [
+    "QA-003/QA-004 shapes rejected/accepted as expected",
+    "reserved and awkward identifiers created exactly"
+  ],
+  "gatedSuite": "runtime-tests/sql-databases.test.ts: 2 passed (PostgreSQL 17.11 container + MySQL 8.4.11)",
+  "executed": 660
+}

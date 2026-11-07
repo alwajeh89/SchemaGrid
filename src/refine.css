@@ -1,0 +1,164 @@
+/* Refined layer, loaded last: a canvas-first shell, one control language, quiet surfaces.
+   Only theme tokens are used, so all four themes stay coherent. */
+:root{
+  --r-sm:6px;--r-md:8px;--r-lg:10px;
+  --fs-xs:11px;--fs-sm:12px;--fs-md:13px;
+  --topbar-height:52px;--control:32px;
+  --line:color-mix(in srgb,var(--border) 72%,transparent);
+  --line-strong:var(--border);
+  --hover:color-mix(in srgb,var(--surface-raised) 80%,transparent);
+  --shadow-menu:0 10px 28px -12px rgb(0 0 0/.45),0 2px 6px -2px rgb(0 0 0/.25);
+}
+:root:not(.dark){--shadow-menu:0 12px 28px -14px rgb(23 34 58/.28),0 2px 6px -2px rgb(23 34 58/.12)}
+
+/* Shell: one compact bar, then the workspace. */
+.app-shell{grid-template-rows:var(--topbar-height) minmax(0,1fr)}
+.topbar{height:var(--topbar-height);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;padding:0 10px 0 16px;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar-start{display:flex;align-items:center;gap:8px;min-width:0}
+.topbar .brand strong{font-size:14px}
+.topbar-slash{font-size:18px;color:color-mix(in srgb,var(--faint) 60%,transparent);margin:0 2px}
+.project-name{field-sizing:content;min-width:72px;max-width:min(240px,22vw);width:auto;height:30px;padding:0 8px;border:1px solid transparent;border-radius:var(--r-sm);background:transparent;color:var(--foreground);font-size:var(--fs-md);font-weight:600;text-overflow:ellipsis}
+.project-name:hover{border-color:var(--line)}
+.project-name:focus{outline:none;border-color:var(--ring);background:var(--surface-elevated)}
+.save-indicator{font-size:var(--fs-xs);color:var(--muted-foreground);gap:6px}
+.workspace-tabs{display:flex;gap:2px;align-self:center;padding:3px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--background)}
+.workspace-tabs>button{height:28px;padding:0 12px;gap:6px;border:0;border-radius:var(--r-sm);color:var(--muted-foreground);font-size:12.5px;font-weight:550;transition:background-color .12s,color .12s}
+.workspace-tabs>button:hover{color:var(--foreground);background:var(--hover)}
+.workspace-tabs .active,.workspace-tabs>button.active{color:var(--foreground);background:var(--surface-raised);box-shadow:inset 0 0 0 1px var(--line)}
+.workspace-tabs svg{width:14px;height:14px}
+.tab-dot{width:5px;height:5px;border-radius:50%;background:var(--warning)}
+.topbar-actions{display:flex;align-items:center;justify-content:flex-end;gap:2px;min-width:0;margin-left:0}
+.topbar-actions .icon-btn{width:var(--control);height:var(--control);color:var(--muted-foreground)}
+.topbar-actions .icon-btn:hover:not(:disabled){color:var(--foreground);background:var(--hover);border-color:transparent}
+.toolbar-divider{display:block;width:1px;height:18px;margin:0 6px;background:var(--line)}
+.panel-toggles{display:flex;gap:4px}
+.panel-chip{height:28px;display:inline-flex;align-items:center;gap:6px;padding:0 10px;border:1px solid var(--line);border-radius:var(--r-sm);background:transparent;color:var(--muted-foreground);font-size:var(--fs-sm);font-weight:550;cursor:pointer}
+.panel-chip:hover{color:var(--foreground);background:var(--hover)}
+.panel-chip[aria-pressed=true]{color:var(--accent-foreground);background:var(--accent);border-color:color-mix(in srgb,var(--primary) 35%,var(--line))}
+.panel-chip:focus-visible,.workspace-tabs>button:focus-visible,.project-name:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+.topbar .export-menu>summary{height:var(--control);padding:0 10px;border-color:transparent;background:transparent;color:var(--muted-foreground)}
+.topbar .export-menu>summary:hover{color:var(--foreground);background:var(--hover)}
+
+/* One control language. */
+.btn{height:var(--control);padding:0 12px;border-radius:var(--r-sm);border-color:var(--line);background:var(--surface-elevated);font-size:var(--fs-sm);font-weight:550;box-shadow:none}
+.btn:hover:not(:disabled){background:var(--surface-raised);border-color:var(--line-strong)}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground)}
+.btn-primary:hover:not(:disabled){background:var(--primary-hover);border-color:var(--primary-hover)}
+.btn-ghost{background:transparent;border-color:transparent}
+.icon-btn{border-radius:var(--r-sm);color:var(--muted-foreground)}
+.icon-btn:hover:not(:disabled){color:var(--foreground);background:var(--hover);border-color:transparent}
+.icon-btn[aria-pressed=true]{color:var(--accent-foreground);background:var(--accent)}
+.btn:focus-visible,.icon-btn:focus-visible{outline:2px solid var(--ring);outline-offset:1px}
+.input,.toolbar-select{border-radius:var(--r-sm);border-color:var(--line)}
+
+/* Workspace and panels: thin dividers, no heavy chrome. */
+.workspace{padding:8px;gap:0}
+.panel{border-color:var(--line);border-radius:var(--r-lg);box-shadow:none}
+.panel-header{height:44px;padding:0 10px 0 14px;border-bottom-color:var(--line)}
+.panel-header strong{font-size:12.5px;font-weight:600;letter-spacing:-.005em}
+.panel-header>div>svg{width:15px;height:15px}
+.panel-meta{font-size:var(--fs-xs)}
+.source-resizer:after,.inspector-resizer:after,.sql-resizer:after{opacity:.55}
+
+/* Contextual inspector: present only while something is selected. */
+.inspector-header .icon-btn{width:28px;height:28px}
+.inspector-body h2{font-size:15px;letter-spacing:-.01em}
+.inspector-section{border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+.inspector-section>summary{display:flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:var(--fs-sm);font-weight:600;color:var(--muted-foreground);padding:4px 0}
+.inspector-section>summary::-webkit-details-marker,.column-default>summary::-webkit-details-marker{display:none}
+.inspector-section>summary:before{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .12s}
+.inspector-section[open]>summary:before{transform:rotate(45deg)}
+.inspector-section>summary:hover{color:var(--foreground)}
+.inspector-section .reason-box{margin-top:8px}
+.column-default{margin-top:4px}
+.column-default>summary{display:inline-flex;align-items:center;gap:6px;list-style:none;cursor:pointer;font-size:var(--fs-xs);color:var(--faint)}
+.column-default>summary:hover{color:var(--foreground)}
+.column-default>summary code{font-size:10.5px;color:var(--muted-foreground)}
+.column-default[open]>summary{margin-bottom:6px}
+
+/* ERD panel: toolbar row, canvas, status bar. The canvas is the React Flow element itself. */
+.erd-panel{grid-template-rows:minmax(0,1fr)}
+.flow-wrap{grid-template-rows:46px minmax(0,1fr) 38px auto;background:var(--erd-background)}
+.flow-wrap>.diagram-toolbar,.diagram-toolbar{position:relative;grid-row:1;grid-column:1;justify-self:stretch;align-self:stretch;left:auto;right:auto;top:auto;margin:0;max-width:none;width:auto;display:flex;align-items:center;gap:4px;padding:0 8px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--surface);box-shadow:none;z-index:20}
+.diagram-toolbar .icon-btn{width:30px;height:30px}
+/* The toolbar never forces the canvas wider than its column; labels show whenever the diagram has room. */
+.flow-wrap{grid-template-columns:minmax(0,1fr)}
+.flow-wrap>.diagram-toolbar,.flow-wrap>.canvas-navigation{min-width:0;overflow:hidden}
+.diagram-search{min-width:0;flex:0 1 auto}
+@container diagram (min-width:560px){.auto-layout-button span,.diagram-export>summary span{display:inline}.auto-layout-button{padding:0 11px}}
+.diagram-search{height:30px;width:clamp(150px,22%,240px);border-color:var(--line);border-radius:var(--r-sm);background:var(--surface-elevated)}
+.toolbar-spacer{flex:1 1 auto;min-width:4px}
+.auto-layout-button{height:30px;padding:0 11px;color:var(--accent-foreground);background:var(--accent);border-color:color-mix(in srgb,var(--primary) 30%,var(--line));border-top-right-radius:0;border-bottom-right-radius:0}
+.auto-layout-button:hover:not(:disabled){background:color-mix(in srgb,var(--primary) 20%,var(--surface-elevated));border-color:color-mix(in srgb,var(--primary) 45%,var(--line))}
+.diagram-layout>summary{height:30px;border:1px solid color-mix(in srgb,var(--primary) 30%,var(--line));border-left:0;border-radius:0 var(--r-sm) var(--r-sm) 0;background:var(--accent);color:var(--accent-foreground);margin-left:-4px}
+.diagram-options>summary,.diagram-export>summary{height:30px;border-radius:var(--r-sm);border-color:transparent;background:transparent;color:var(--muted-foreground)}
+.diagram-options>summary:hover,.diagram-export>summary:hover{color:var(--foreground);background:var(--hover)}
+.flow-wrap>.canvas-navigation,.canvas-navigation{position:relative;grid-row:3;grid-column:1;justify-self:stretch;align-self:stretch;left:auto;bottom:auto;margin:0;display:flex;align-items:center;gap:2px;padding:0 6px 0 12px;border:0;border-top:1px solid var(--line);border-radius:0;background:var(--surface);z-index:10}
+.canvas-navigation>.icon-btn{width:28px;height:28px}
+.canvas-navigation>span.diagram-count{font-family:inherit;min-width:0;font-size:var(--fs-xs);color:var(--muted-foreground);white-space:nowrap;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis}
+.canvas-navigation>span.zoom-level{font-family:'JetBrains Mono',Consolas,monospace;font-size:var(--fs-xs);color:var(--muted-foreground);min-width:40px;text-align:center}
+.canvas-navigation .tool-divider{width:1px;height:16px;margin:0 6px;background:var(--line)}
+.reset-view-button{height:28px;padding:0 10px;gap:6px;font-size:var(--fs-sm)}
+.flow-wrap .react-flow{grid-row:2}
+/* Connection handles sit just inside the row edge: the column list clips its overflow (rounded
+   corners), so a handle straddling the edge was half hidden and only half grabbable. */
+.table-col>.connection-port.react-flow__handle-right{right:0;transform:translate(0,-50%)}
+.table-col>.connection-port.react-flow__handle-left{left:0;transform:translate(0,-50%)}
+/* Export progress gets its own full-width row under the status bar (row 3 now holds the view controls). */
+.diagram-export-status,.diagram-export-status.busy{grid-row:5;justify-self:stretch;max-width:none;margin:0;border-top:1px solid var(--line);flex-wrap:wrap}
+.flow-empty{gap:10px}
+
+/* Menus: one surface style for every dropdown. */
+.diagram-toolbar details>div,.export-menu>div{border-color:var(--line);border-radius:var(--r-md);background:var(--surface-elevated);box-shadow:var(--shadow-menu)}
+.menu-label{font-size:10px;letter-spacing:.08em;color:var(--faint)}
+
+/* Editors: generous, with quiet footers. */
+.json-footer,.sql-statusbar{border-top-color:var(--line)}
+.sql-panel .panel-header .live-dot{display:none}
+
+/* Welcome: one clear start, a short how-to, examples. */
+.welcome .hero{gap:56px}
+.welcome .hero h1{font-size:clamp(34px,4.4vw,54px);line-height:1.06;letter-spacing:-.035em}
+.welcome .hero p{max-width:520px;font-size:15px;line-height:1.6;color:var(--muted-foreground)}
+.welcome-steps{display:flex;flex-wrap:wrap;gap:8px 20px;margin:28px 0 0;padding:0;list-style:none;font-size:var(--fs-sm);color:var(--muted-foreground)}
+.welcome-steps li{display:inline-flex;align-items:center;gap:7px}
+.welcome-steps svg{color:var(--faint)}
+.welcome-step-number{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid var(--line);font-size:10px;font-weight:600;color:var(--foreground)}
+.welcome-examples{margin:8px 0 56px}
+.welcome-examples h2{margin:0 0 12px;font-size:var(--fs-sm);font-weight:600;color:var(--muted-foreground);letter-spacing:0}
+.welcome-examples .example-grid{margin:0;width:100%}
+.example-card{justify-content:space-between;border-color:var(--line);border-radius:var(--r-lg);box-shadow:none}
+.example-card>svg{flex-shrink:0;color:var(--faint)}
+.example-card:hover{border-color:var(--line-strong)}
+
+/* Narrower screens: tabs take their own row, labels compress, nothing overflows. */
+@media(max-width:1180px){.panel-chip{padding:0 8px}.topbar{gap:10px}.save-indicator{display:none}}
+@media(max-width:1020px){
+  .app-shell{grid-template-rows:auto minmax(0,1fr)}
+  .topbar{height:auto;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"start actions" "tabs tabs";row-gap:6px;padding:8px 8px 8px 12px}
+  .topbar-start{grid-area:start}.topbar-actions{grid-area:actions}
+  .workspace-tabs{grid-area:tabs;justify-self:stretch;overflow-x:auto}
+  .workspace-tabs>button{flex:1 0 auto;justify-content:center}
+}
+@media(max-width:760px){
+  .topbar .brand strong,.topbar-slash{display:none}
+  .topbar-actions .toolbar-divider{margin:0 2px}
+  .topbar .export-menu>summary{padding:0 8px}
+  .diagram-search{width:clamp(110px,36%,200px)}
+  .reset-view-button span{display:none}
+  .reset-view-button{width:28px;padding:0}
+}
+@media(max-width:560px){
+  .topbar{grid-template-columns:minmax(0,1fr);grid-template-areas:"start" "actions" "tabs"}
+  .topbar-start .project-name{flex:1 1 auto;max-width:none}
+  .topbar-actions{justify-content:space-between;flex-wrap:nowrap;overflow-x:auto}
+  .topbar-actions .toolbar-divider{display:none}
+}
+@media(max-width:480px){
+  .workspace-tabs svg{display:none}
+  .workspace-tabs>button{padding:0 8px}
+  .panel-chip svg{display:none}
+  .topbar-actions .icon-btn{width:30px;height:30px}
+  .canvas-navigation .diagram-count{display:none}
+}
+@media(prefers-reduced-motion:reduce){.workspace-tabs>button,.inspector-section>summary:before{transition:none}}

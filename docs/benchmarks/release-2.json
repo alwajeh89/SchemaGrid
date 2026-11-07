@@ -1,0 +1,349 @@
+{
+  "recordedAt": "2026-10-22T21:13:57.911Z",
+  "browser": "Chrome (chrome channel)",
+  "mode": "Vite development server",
+  "rows": [
+    {
+      "tables": 10,
+      "fields": 80,
+      "relationships": 17,
+      "initialRenderMs": 856,
+      "automaticLayoutMs": 447,
+      "layoutMs": 1017.6,
+      "routingMs": 36.7,
+      "diagnosticsMs": 0.3,
+      "previewMs": 1.7,
+      "presentationMs": 1.4,
+      "previewPresentationMs": 1.1,
+      "makeRoom": {
+        "ms": 0.5,
+        "constrainedBefore": 0,
+        "constrainedAfter": 0
+      },
+      "projectIo": {
+        "bytes": 60609,
+        "serializeMs": 0.3,
+        "deserializeMs": 1.8,
+        "idbSaveMs": 1.4,
+        "idbLoadMs": 1
+      },
+      "presentationGeometry": {
+        "visibleLabels": 13,
+        "relationships": 17,
+        "suppressedMarkers": 0,
+        "crowdedMarkers": 0,
+        "crossoverGaps": 9,
+        "markerProtectionGaps": 0
+      },
+      "inferenceMs": 2.5,
+      "sqlMs": 0.5,
+      "analysisMs": 0.8,
+      "compareMs": 0.6,
+      "historyCloneMs": 0.1,
+      "geometry": {
+        "origin": "AUTO_LAYOUT",
+        "overlappingTableIds": [],
+        "blockedRelationshipIds": [],
+        "intersectingRelationshipIds": [],
+        "insufficientClearanceIds": [],
+        "constrainedEndpointIds": [],
+        "parallelOverlaps": 0,
+        "passes": 0,
+        "elapsedMs": 0,
+        "budgetExhausted": false
+      },
+      "exports": {
+        "svg": {
+          "ms": 282,
+          "bytes": 67876,
+          "maxHeartbeatGapMs": 32.9,
+          "heartbeatTicks": 16,
+          "longTasks": [],
+          "jsHeapMB": 53.5,
+          "validation": {
+            "valid": true,
+            "tables": 10,
+            "fields": 80,
+            "relationships": 17,
+            "foreignObjects": 0
+          }
+        },
+        "png": {
+          "ms": 404,
+          "bytes": 612793,
+          "maxHeartbeatGapMs": 37.4,
+          "heartbeatTicks": 23,
+          "longTasks": [],
+          "jsHeapMB": 54,
+          "validation": {
+            "decoded": true,
+            "width": 3786,
+            "height": 2672
+          },
+          "baselinePngEstimate": {
+            "width": 3722,
+            "height": 2840,
+            "estimatedWorkingMB": 120.96954345703125
+          }
+        }
+      }
+    },
+    {
+      "tables": 25,
+      "fields": 200,
+      "relationships": 47,
+      "initialRenderMs": 391,
+      "automaticLayoutMs": 490,
+      "layoutMs": 93.4,
+      "routingMs": 87.1,
+      "diagnosticsMs": 0.4,
+      "previewMs": 0.5,
+      "presentationMs": 2.7,
+      "previewPresentationMs": 2.7,
+      "makeRoom": {
+        "ms": 138.1,
+        "constrainedBefore": 2,
+        "constrainedAfter": 0
+      },
+      "projectIo": {
+        "bytes": 153320,
+        "serializeMs": 0.3,
+        "deserializeMs": 1.6,
+        "idbSaveMs": 5.6,
+        "idbLoadMs": 0.9
+      },
+      "presentationGeometry": {
+        "visibleLabels": 36,
+        "relationships": 47,
+        "suppressedMarkers": 0,
+        "crowdedMarkers": 0,
+        "crossoverGaps": 23,
+        "markerProtectionGaps": 0
+      },
+      "inferenceMs": 0.9,
+      "sqlMs": 0.6,
+      "analysisMs": 0.3,
+      "compareMs": 0.1,
+      "historyCloneMs": 0.2,
+      "geometry": {
+        "origin": "AUTO_LAYOUT",
+        "overlappingTableIds": [],
+        "blockedRelationshipIds": [],
+        "intersectingRelationshipIds": [],
+        "insufficientClearanceIds": [],
+        "constrainedEndpointIds": [],
+        "parallelOverlaps": 0,
+        "passes": 0,
+        "elapsedMs": 0,
+        "budgetExhausted": false
+      },
+      "exports": {
+        "svg": {
+          "ms": 245,
+          "bytes": 175326,
+          "maxHeartbeatGapMs": 27.5,
+          "heartbeatTicks": 14,
+          "longTasks": [],
+          "jsHeapMB": 68.7,
+          "validation": {
+            "valid": true,
+            "tables": 25,
+            "fields": 200,
+            "relationships": 47,
+            "foreignObjects": 0
+          }
+        },
+        "png": {
+          "ms": 440,
+          "bytes": 559719,
+          "maxHeartbeatGapMs": 58,
+          "heartbeatTicks": 22,
+          "longTasks": [],
+          "jsHeapMB": 65.6,
+          "validation": {
+            "decoded": true,
+            "width": 2502,
+            "height": 2448
+          },
+          "baselinePngEstimate": {
+            "width": 4888,
+            "height": 5068,
+            "estimatedWorkingMB": 283.4974365234375
+          }
+        }
+      }
+    },
+    {
+      "tables": 50,
+      "fields": 400,
+      "relationships": 97,
+      "initialRenderMs": 748,
+      "automaticLayoutMs": 667,
+      "layoutMs": 309.1,
+      "routingMs": 118.1,
+      "diagnosticsMs": 0.7,
+      "previewMs": 0.5,
+      "presentationMs": 4.8,
+      "previewPresentationMs": 3.6,
+      "makeRoom": {
+        "ms": 1.3,
+        "constrainedBefore": 0,
+        "constrainedAfter": 0
+      },
+      "projectIo": {
+        "bytes": 307888,
+        "serializeMs": 1,
+        "deserializeMs": 2.3,
+        "idbSaveMs": 9.1,
+        "idbLoadMs": 1.3
+      },
+      "presentationGeometry": {
+        "visibleLabels": 72,
+        "relationships": 97,
+        "suppressedMarkers": 0,
+        "crowdedMarkers": 0,
+        "crossoverGaps": 44,
+        "markerProtectionGaps": 0
+      },
+      "inferenceMs": 1.5,
+      "sqlMs": 1.2,
+      "analysisMs": 0.5,
+      "compareMs": 0.1,
+      "historyCloneMs": 0.4,
+      "geometry": {
+        "origin": "AUTO_LAYOUT",
+        "overlappingTableIds": [],
+        "blockedRelationshipIds": [],
+        "intersectingRelationshipIds": [],
+        "insufficientClearanceIds": [],
+        "constrainedEndpointIds": [],
+        "parallelOverlaps": 0,
+        "passes": 0,
+        "elapsedMs": 0,
+        "budgetExhausted": false
+      },
+      "exports": {
+        "svg": {
+          "ms": 332,
+          "bytes": 353416,
+          "maxHeartbeatGapMs": 36.1,
+          "heartbeatTicks": 19,
+          "longTasks": [],
+          "jsHeapMB": 89.6,
+          "validation": {
+            "valid": true,
+            "tables": 50,
+            "fields": 400,
+            "relationships": 97,
+            "foreignObjects": 0
+          }
+        },
+        "png": {
+          "ms": 682,
+          "bytes": 1144627,
+          "maxHeartbeatGapMs": 67,
+          "heartbeatTicks": 37,
+          "longTasks": [],
+          "jsHeapMB": 105.5,
+          "validation": {
+            "decoded": true,
+            "width": 3737,
+            "height": 3341
+          },
+          "baselinePngEstimate": {
+            "width": 7360,
+            "height": 6856,
+            "estimatedWorkingMB": 577.470703125
+          }
+        }
+      }
+    },
+    {
+      "tables": 100,
+      "fields": 800,
+      "relationships": 197,
+      "initialRenderMs": 1462,
+      "automaticLayoutMs": 1470,
+      "layoutMs": 1287.6,
+      "routingMs": 264.8,
+      "diagnosticsMs": 2.5,
+      "previewMs": 0.6,
+      "presentationMs": 11,
+      "previewPresentationMs": 8.5,
+      "makeRoom": {
+        "ms": 731.7,
+        "constrainedBefore": 1,
+        "constrainedAfter": 0
+      },
+      "projectIo": {
+        "bytes": 617033,
+        "serializeMs": 1.3,
+        "deserializeMs": 6,
+        "idbSaveMs": 2.8,
+        "idbLoadMs": 2.4
+      },
+      "presentationGeometry": {
+        "visibleLabels": 126,
+        "relationships": 197,
+        "suppressedMarkers": 0,
+        "crowdedMarkers": 0,
+        "crossoverGaps": 125,
+        "markerProtectionGaps": 3
+      },
+      "inferenceMs": 2.8,
+      "sqlMs": 3,
+      "analysisMs": 1,
+      "compareMs": 0.3,
+      "historyCloneMs": 0.8,
+      "geometry": {
+        "origin": "AUTO_LAYOUT",
+        "overlappingTableIds": [],
+        "blockedRelationshipIds": [],
+        "intersectingRelationshipIds": [],
+        "insufficientClearanceIds": [],
+        "constrainedEndpointIds": [
+          "fk61"
+        ],
+        "parallelOverlaps": 6,
+        "passes": 0,
+        "elapsedMs": 0,
+        "budgetExhausted": false
+      },
+      "exports": {
+        "svg": {
+          "ms": 435,
+          "bytes": 709948,
+          "maxHeartbeatGapMs": 49.4,
+          "heartbeatTicks": 22,
+          "longTasks": [],
+          "jsHeapMB": 101.1,
+          "validation": {
+            "valid": true,
+            "tables": 100,
+            "fields": 800,
+            "relationships": 197,
+            "foreignObjects": 0
+          }
+        },
+        "png": {
+          "ms": 777,
+          "bytes": 1691712,
+          "maxHeartbeatGapMs": 98.5,
+          "heartbeatTicks": 37,
+          "longTasks": [],
+          "jsHeapMB": 118.3,
+          "validation": {
+            "decoded": true,
+            "width": 4126,
+            "height": 3863
+          },
+          "baselinePngEstimate": {
+            "width": 10262,
+            "height": 9836,
+            "estimatedWorkingMB": 1155.1326599121094
+          }
+        }
+      }
+    }
+  ]
+}

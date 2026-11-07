@@ -1,0 +1,647 @@
+{
+  "recordedAt": "2026-10-22T21:14:49.847Z",
+  "method": "3 back-to-back runs, Chrome 155 via Playwright, Vite dev server, 1 worker; medians. previousMedian = the earlier QA medians (docs/benchmarks/fully-visible-medians.json, \"after\").",
+  "files": [
+    "docs/benchmarks/release-1.json",
+    "docs/benchmarks/release-2.json",
+    "docs/benchmarks/release-3.json"
+  ],
+  "rows": {
+    "10": {
+      "makeRoomConstrained": [
+        "0->0",
+        "0->0",
+        "0->0"
+      ],
+      "projectBytes": 60609,
+      "geometry": [
+        {
+          "blocked": 0,
+          "constrained": 0,
+          "overlaps": 0
+        },
+        {
+          "blocked": 0,
+          "constrained": 0,
+          "overlaps": 0
+        },
+        {
+          "blocked": 0,
+          "constrained": 0,
+          "overlaps": 0
+        }
+      ],
+      "initialRenderMs": {
+        "runs": [
+          1062,
+          856,
+          613
+        ],
+        "median": 856,
+        "previousMedian": 930,
+        "change": "-8%"
+      },
+      "automaticLayoutMs": {
+        "runs": [
+          476,
+          447,
+          642
+        ],
+        "median": 476,
+        "previousMedian": 386,
+        "change": "23%"
+      },
+      "layoutMs": {
+        "runs": [
+          399.4,
+          1017.6,
+          1505.7
+        ],
+        "median": 1017.6
+      },
+      "routingMs": {
+        "runs": [
+          33,
+          36.7,
+          42.7
+        ],
+        "median": 36.7,
+        "previousMedian": 28.4,
+        "change": "29%"
+      },
+      "diagnosticsMs": {
+        "runs": [
+          0.3,
+          0.3,
+          0.3
+        ],
+        "median": 0.3
+      },
+      "previewMs": {
+        "runs": [
+          1.1,
+          1.7,
+          1.4
+        ],
+        "median": 1.4,
+        "previousMedian": 0.9,
+        "change": "56%"
+      },
+      "presentationMs": {
+        "runs": [
+          2.2,
+          1.4,
+          4.4
+        ],
+        "median": 2.2,
+        "previousMedian": 1.4,
+        "change": "57%"
+      },
+      "previewPresentationMs": {
+        "runs": [
+          1.3,
+          1.1,
+          1.3
+        ],
+        "median": 1.3
+      },
+      "makeRoomMs": {
+        "runs": [
+          0.5,
+          0.5,
+          0.6
+        ],
+        "median": 0.5
+      },
+      "serializeMs": {
+        "runs": [
+          0.2,
+          0.3,
+          0.1
+        ],
+        "median": 0.2
+      },
+      "deserializeMs": {
+        "runs": [
+          1.3,
+          1.8,
+          1
+        ],
+        "median": 1.3
+      },
+      "idbSaveMs": {
+        "runs": [
+          2,
+          1.4,
+          11.1
+        ],
+        "median": 2
+      },
+      "idbLoadMs": {
+        "runs": [
+          0.4,
+          1,
+          4.1
+        ],
+        "median": 1
+      },
+      "svgMs": {
+        "runs": [
+          333,
+          282,
+          502
+        ],
+        "median": 333,
+        "previousMedian": 286,
+        "change": "16%"
+      },
+      "pngMs": {
+        "runs": [
+          555,
+          404,
+          631
+        ],
+        "median": 555,
+        "previousMedian": 503,
+        "change": "10%"
+      }
+    },
+    "25": {
+      "makeRoomConstrained": [
+        "2->0",
+        "2->0",
+        "2->0"
+      ],
+      "projectBytes": 153320,
+      "geometry": [
+        {
+          "blocked": 0,
+          "constrained": 0,
+          "overlaps": 0
+        },
+        {
+          "blocked": 0,
+          "constrained": 0,
+          "overlaps": 0
+        },
+        {
+          "blocked": 0,
+          "constrained": 0,
+          "overlaps": 0
+        }
+      ],
+      "initialRenderMs": {
+        "runs": [
+          396,
+          391,
+          534
+        ],
+        "median": 396,
+        "previousMedian": 676,
+        "change": "-41%"
+      },
+      "automaticLayoutMs": {
+        "runs": [
+          499,
+          490,
+          517
+        ],
+        "median": 499,
+        "previousMedian": 663,
+        "change": "-25%"
+      },
+      "layoutMs": {
+        "runs": [
+          118.9,
+          93.4,
+          116.8
+        ],
+        "median": 116.8
+      },
+      "routingMs": {
+        "runs": [
+          72.6,
+          87.1,
+          83.5
+        ],
+        "median": 83.5,
+        "previousMedian": 138.2,
+        "change": "-40%"
+      },
+      "diagnosticsMs": {
+        "runs": [
+          0.4,
+          0.4,
+          0.5
+        ],
+        "median": 0.4
+      },
+      "previewMs": {
+        "runs": [
+          0.3,
+          0.5,
+          0.6
+        ],
+        "median": 0.5,
+        "previousMedian": 0.7,
+        "change": "-29%"
+      },
+      "presentationMs": {
+        "runs": [
+          2.6,
+          2.7,
+          4.9
+        ],
+        "median": 2.7,
+        "previousMedian": 5.8,
+        "change": "-53%"
+      },
+      "previewPresentationMs": {
+        "runs": [
+          2.5,
+          2.7,
+          4.4
+        ],
+        "median": 2.7
+      },
+      "makeRoomMs": {
+        "runs": [
+          141,
+          138.1,
+          169.1
+        ],
+        "median": 141
+      },
+      "serializeMs": {
+        "runs": [
+          0.4,
+          0.3,
+          0.3
+        ],
+        "median": 0.3
+      },
+      "deserializeMs": {
+        "runs": [
+          1.2,
+          1.6,
+          1.6
+        ],
+        "median": 1.6
+      },
+      "idbSaveMs": {
+        "runs": [
+          1.3,
+          5.6,
+          3.7
+        ],
+        "median": 3.7
+      },
+      "idbLoadMs": {
+        "runs": [
+          1.2,
+          0.9,
+          0.7
+        ],
+        "median": 0.9
+      },
+      "svgMs": {
+        "runs": [
+          241,
+          245,
+          249
+        ],
+        "median": 245,
+        "previousMedian": 227,
+        "change": "8%"
+      },
+      "pngMs": {
+        "runs": [
+          482,
+          440,
+          490
+        ],
+        "median": 482,
+        "previousMedian": 563,
+        "change": "-14%"
+      }
+    },
+    "50": {
+      "makeRoomConstrained": [
+        "0->0",
+        "0->0",
+        "0->0"
+      ],
+      "projectBytes": 307888,
+      "geometry": [
+        {
+          "blocked": 0,
+          "constrained": 0,
+          "overlaps": 0
+        },
+        {
+          "blocked": 0,
+          "constrained": 0,
+          "overlaps": 0
+        },
+        {
+          "blocked": 0,
+          "constrained": 0,
+          "overlaps": 0
+        }
+      ],
+      "initialRenderMs": {
+        "runs": [
+          767,
+          748,
+          806
+        ],
+        "median": 767,
+        "previousMedian": 1271,
+        "change": "-40%"
+      },
+      "automaticLayoutMs": {
+        "runs": [
+          638,
+          667,
+          667
+        ],
+        "median": 667,
+        "previousMedian": 1072,
+        "change": "-38%"
+      },
+      "layoutMs": {
+        "runs": [
+          321.8,
+          309.1,
+          306.7
+        ],
+        "median": 309.1
+      },
+      "routingMs": {
+        "runs": [
+          140.2,
+          118.1,
+          124.8
+        ],
+        "median": 124.8,
+        "previousMedian": 233.4,
+        "change": "-47%"
+      },
+      "diagnosticsMs": {
+        "runs": [
+          0.7,
+          0.7,
+          0.7
+        ],
+        "median": 0.7
+      },
+      "previewMs": {
+        "runs": [
+          0.4,
+          0.5,
+          0.6
+        ],
+        "median": 0.5,
+        "previousMedian": 0.9,
+        "change": "-44%"
+      },
+      "presentationMs": {
+        "runs": [
+          4.9,
+          4.8,
+          4.9
+        ],
+        "median": 4.9,
+        "previousMedian": 6.1,
+        "change": "-20%"
+      },
+      "previewPresentationMs": {
+        "runs": [
+          3.5,
+          3.6,
+          3.5
+        ],
+        "median": 3.5
+      },
+      "makeRoomMs": {
+        "runs": [
+          1.5,
+          1.3,
+          1.4
+        ],
+        "median": 1.4
+      },
+      "serializeMs": {
+        "runs": [
+          1.1,
+          1,
+          1
+        ],
+        "median": 1
+      },
+      "deserializeMs": {
+        "runs": [
+          3.3,
+          2.3,
+          2.2
+        ],
+        "median": 2.3
+      },
+      "idbSaveMs": {
+        "runs": [
+          6.3,
+          9.1,
+          7.6
+        ],
+        "median": 7.6
+      },
+      "idbLoadMs": {
+        "runs": [
+          1.6,
+          1.3,
+          1.3
+        ],
+        "median": 1.3
+      },
+      "svgMs": {
+        "runs": [
+          324,
+          332,
+          328
+        ],
+        "median": 328,
+        "previousMedian": 311,
+        "change": "5%"
+      },
+      "pngMs": {
+        "runs": [
+          645,
+          682,
+          769
+        ],
+        "median": 682,
+        "previousMedian": 748,
+        "change": "-9%"
+      }
+    },
+    "100": {
+      "makeRoomConstrained": [
+        "1->0",
+        "1->0",
+        "1->0"
+      ],
+      "projectBytes": 617033,
+      "geometry": [
+        {
+          "blocked": 0,
+          "constrained": 1,
+          "overlaps": 6
+        },
+        {
+          "blocked": 0,
+          "constrained": 1,
+          "overlaps": 6
+        },
+        {
+          "blocked": 0,
+          "constrained": 1,
+          "overlaps": 6
+        }
+      ],
+      "initialRenderMs": {
+        "runs": [
+          1410,
+          1462,
+          1561
+        ],
+        "median": 1462,
+        "previousMedian": 2581,
+        "change": "-43%"
+      },
+      "automaticLayoutMs": {
+        "runs": [
+          1107,
+          1470,
+          1165
+        ],
+        "median": 1165,
+        "previousMedian": 1823,
+        "change": "-36%"
+      },
+      "layoutMs": {
+        "runs": [
+          1093.3,
+          1287.6,
+          1326.5
+        ],
+        "median": 1287.6
+      },
+      "routingMs": {
+        "runs": [
+          250.6,
+          264.8,
+          256.6
+        ],
+        "median": 256.6,
+        "previousMedian": 422.1,
+        "change": "-39%"
+      },
+      "diagnosticsMs": {
+        "runs": [
+          2.1,
+          2.5,
+          2.2
+        ],
+        "median": 2.2
+      },
+      "previewMs": {
+        "runs": [
+          0.5,
+          0.6,
+          1.3
+        ],
+        "median": 0.6,
+        "previousMedian": 0.9,
+        "change": "-33%"
+      },
+      "presentationMs": {
+        "runs": [
+          9,
+          11,
+          11
+        ],
+        "median": 11,
+        "previousMedian": 14.3,
+        "change": "-23%"
+      },
+      "previewPresentationMs": {
+        "runs": [
+          9.7,
+          8.5,
+          9.5
+        ],
+        "median": 9.5
+      },
+      "makeRoomMs": {
+        "runs": [
+          626.9,
+          731.7,
+          741
+        ],
+        "median": 731.7
+      },
+      "serializeMs": {
+        "runs": [
+          1.3,
+          1.3,
+          1.5
+        ],
+        "median": 1.3
+      },
+      "deserializeMs": {
+        "runs": [
+          5.6,
+          6,
+          5
+        ],
+        "median": 5.6
+      },
+      "idbSaveMs": {
+        "runs": [
+          2.1,
+          2.8,
+          2
+        ],
+        "median": 2.1
+      },
+      "idbLoadMs": {
+        "runs": [
+          1.9,
+          2.4,
+          2.1
+        ],
+        "median": 2.1
+      },
+      "svgMs": {
+        "runs": [
+          434,
+          435,
+          454
+        ],
+        "median": 435,
+        "previousMedian": 501,
+        "change": "-13%"
+      },
+      "pngMs": {
+        "runs": [
+          908,
+          777,
+          1173
+        ],
+        "median": 908,
+        "previousMedian": 1180,
+        "change": "-23%"
+      }
+    }
+  }
+}

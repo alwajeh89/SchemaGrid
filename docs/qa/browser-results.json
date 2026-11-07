@@ -1,0 +1,78 @@
+{
+  "recordedAt": "2026-10-23",
+  "browser": "Google Chrome 155.0.8059 via Playwright 1.64.0 (channel: chrome)",
+  "runs": [
+    {
+      "name": "New QA specs (hardening + accessibility), 1 worker, first run",
+      "passed": 4,
+      "failed": 2,
+      "duration": "4.8 min",
+      "notes": "Both failures were test timing (30 s default timeout; 240 s budget for 24 scans); fixed in the specs."
+    },
+    {
+      "name": "New QA specs, failing two re-run after timing fixes",
+      "passed": 2,
+      "failed": 0,
+      "duration": "27 s"
+    },
+    {
+      "name": "Full e2e suite, all 17 specs, 2 workers",
+      "passed": 48,
+      "failed": 3,
+      "duration": "17.0 min",
+      "notes": "1 real regression from the QA-008 accessibility change (native title tooltips on table rows), fixed. 2 load-induced: dev server failed a dynamic import under load; one axe scan did not return under load."
+    },
+    {
+      "name": "The 3 failing tests re-run in isolation after the fix, 1 worker",
+      "passed": 3,
+      "failed": 0,
+      "flaky": 2,
+      "duration": "36.4 s"
+    },
+    {
+      "name": "Stabilization: full suite, documented command (PW_CHANNEL=chrome npm run e2e, 2 workers)",
+      "passed": 50,
+      "failed": 1,
+      "duration": "3.0 min",
+      "notes": "endpoint-allocation audit read the canvas before the re-render after Make room (race). Fixed with the rendered(page) readiness helper; no delays or longer timeouts."
+    },
+    {
+      "name": "Stabilization: full suite after the readiness fix, run 1",
+      "passed": 51,
+      "failed": 0,
+      "duration": "3.1 min"
+    },
+    {
+      "name": "Stabilization: full suite after the readiness fix, run 2",
+      "passed": 51,
+      "failed": 0,
+      "duration": "3.1 min"
+    },
+    {
+      "name": "Final code (after QA-009 and the 40-reference change): full suite, run 1",
+      "passed": 51,
+      "failed": 0,
+      "duration": "3.1 min",
+      "notes": "minimum free memory 0.48 GB"
+    },
+    {
+      "name": "Final code: full suite, run 2",
+      "passed": 51,
+      "failed": 0,
+      "duration": "3.4 min",
+      "notes": "minimum free memory 0.67 GB"
+    },
+    {
+      "name": "Final code: production smoke (vite preview, page and console errors fail the test)",
+      "passed": 2,
+      "failed": 0,
+      "duration": "41 s"
+    },
+    {
+      "name": "Final code: benchmark spec, 3 runs",
+      "passed": 3,
+      "failed": 0,
+      "duration": "21-33 s each"
+    }
+  ]
+}

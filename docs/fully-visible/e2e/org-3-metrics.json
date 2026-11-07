@@ -1,0 +1,37 @@
+{
+  "degree": 3,
+  "fixture": {
+    "relationships": 3,
+    "drawnEdges": 3,
+    "bodyHits": 0,
+    "markerCollisions": 0,
+    "minGap": 14,
+    "maxAnchorError": 0,
+    "symbols": 6,
+    "constrained": 0,
+    "groupingUi": 0,
+    "countBadges": false
+  },
+  "afterLayout": {
+    "relationships": 3,
+    "drawnEdges": 3,
+    "bodyHits": 0,
+    "markerCollisions": 0,
+    "minGap": 14,
+    "maxAnchorError": 0,
+    "symbols": 6,
+    "constrained": 0,
+    "groupingUi": 0,
+    "countBadges": false
+  },
+  "bounds": {
+    "fixture": {
+      "width": 1504,
+      "height": 608
+    },
+    "afterLayout": {
+      "width": 869,
+      "height": 884
+    }
+  }
+}
