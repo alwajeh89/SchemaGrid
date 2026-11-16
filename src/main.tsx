@@ -5,6 +5,7 @@ import './styles.css'
 import '@xyflow/react/dist/style.css'
 import './studio.css'
 import './refine.css'
+import './premium.css'
 import { applyTheme } from './lib/themes'
 import { usePreferences } from './stores/usePreferences'
 

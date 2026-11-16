@@ -358,8 +358,9 @@ test('passes an axe WCAG 2.1 A/AA scan in every theme and keeps keyboard focus v
   const context = await browser.newContext({ baseURL: ORIGIN, bypassCSP: true, reducedMotion: 'reduce', viewport: { width: 1440, height: 900 } }); const page = await context.newPage()
   const scan = async (view: string) => {
     await page.addScriptTag({ path: 'node_modules/axe-core/axe.min.js' })
-    const violations = await page.evaluate(async () => (await (window as unknown as { axe: { run(context: Document, options: object): Promise<{ violations: Array<{ id: string; nodes: unknown[] }> }> } }).axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }, resultTypes: ['violations'] })).violations.map(item => `${item.id} (${item.nodes.length})`))
-    return violations.map(item => `${view}: ${item}`)
+    const violations = await page.evaluate(async () => (await (window as unknown as { axe: { run(context: Document, options: object): Promise<{ violations: Array<{ id: string; nodes: Array<{ target: string[]; failureSummary: string }> }> }> } }).axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }, resultTypes: ['violations'] })).violations)
+    if (violations.length) console.info('ACCESSIBILITY DETAILS', view, JSON.stringify(violations.map(item => ({ id: item.id, nodes: item.nodes.map(node => ({ target: node.target, detail: node.failureSummary })) }))))
+    return violations.map(item => `${view}: ${item.id} (${item.nodes.length})`)
   }
   await page.goto('/'); const found = await scan('welcome')
   await page.getByRole('button', { name: /explore an example/i }).click(); await settled(page, 6)

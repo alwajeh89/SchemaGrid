@@ -13,6 +13,8 @@ import { PagedList } from './components/PagedList'
 import { THEMES, THEME_IDS } from './lib/themes'
 import { usePreferences } from './stores/usePreferences'
 import type { StudioCommand } from './components/CommandPalette'
+import { LazyMotion, MotionConfig, useReducedMotion } from 'motion/react'
+import * as m from 'motion/react-m'
 
 const AppearanceSettings = lazy(()=>import('./components/AppearanceSettings').then(module=>({default:module.AppearanceSettings})))
 const CommandPalette = lazy(()=>import('./components/CommandPalette').then(module=>({default:module.CommandPalette})))
@@ -29,7 +31,8 @@ const Inspector = lazy(() => loadInspector().then(module => ({ default: module.I
 const SqlPanel = lazy(() => loadSqlPanel().then(module => ({ default: module.SqlPanel })))
 const PanelLoading = ({ className }: { className: string }) => <section className={`panel ${className} panel-loading`} aria-busy="true"><div className="workspace-loading"><span className="loader"/>Loading…</div></section>
 
-export function App() { return <ErrorBoundary><Root /></ErrorBoundary> }
+const motionFeatures = () => import('./lib/motionFeatures').then(module => module.default)
+export function App() { return <ErrorBoundary><MotionConfig reducedMotion="user"><LazyMotion features={motionFeatures} strict><Root /></LazyMotion></MotionConfig></ErrorBoundary> }
 
 function Root() {
   const started = useAppStore(s => s.started); const notice = useAppStore(s => s.notice); const clearNotice = useAppStore(s => s.clearNotice); const notify = useAppStore(s => s.notify); const toProject = useAppStore(s => s.toProject); const loadProject = useAppStore(s => s.loadProject)
@@ -55,6 +58,7 @@ function Root() {
 }
 
 const Workspace=memo(function Workspace({ saveStatus,onAppearance,onHome }: { saveStatus: string;onAppearance():void;onHome():void }) {
+  const reduced = useReducedMotion()
   const name = useAppStore(s => s.projectName); const setName = useAppStore(s => s.setProjectName); const active = useAppStore(s => s.activeTab); const setActive = useAppStore(s => s.setActiveTab); const schema = useAppStore(s => s.schema); const newProject = useAppStore(s => s.newProject); const undo = useAppStore(s => s.undo); const redo = useAppStore(s => s.redo); const past = useAppStore(s => s.past); const future = useAppStore(s => s.future); const notify = useAppStore(s => s.notify); const toProject = useAppStore(s => s.toProject); const loadProject = useAppStore(s => s.loadProject)
   const [showProjects, setShowProjects] = useState(false); const importRef = useRef<HTMLInputElement>(null)
   const {showSource,showSql,sourceWidth,inspectorWidth,sqlHeight}=usePreferences(state=>state.panels);const setPanels=usePreferences(state=>state.setPanels)
@@ -107,7 +111,7 @@ const Workspace=memo(function Workspace({ saveStatus,onAppearance,onHome }: { sa
     ...THEME_IDS.map(theme=>({id:theme,label:`Switch to ${THEMES[theme].name}`,group:'Appearance',run:()=>{usePreferences.getState().setTheme(theme);notify('info',`${THEMES[theme].name} appearance applied.`)}})),
   ]
   const tabs = [['design', 'Design', Network], ['explain', 'Explain', Sparkles], ['analyze', 'Analyze', ShieldAlert], ['compare', 'Compare', GitCompareArrows]] as const
-  return <div className={`app-shell ${focusMode?'focus-mode':''}`}>
+  return <m.div initial={reduced ? false : {opacity:0}} animate={{opacity:1}} transition={{duration:.2}} className={`app-shell ${focusMode?'focus-mode':''}`}>
     <header className="topbar">
       <div className="topbar-start"><Brand onHome={onHome}/><span className="topbar-slash" aria-hidden="true">/</span><input className="project-name" value={name} onChange={e => setName(e.target.value)} aria-label="Project name" spellCheck={false}/><span className={`save-indicator ${saveStatus === 'Save failed' ? 'failed' : ''}`} title="Automatic browser storage"><span aria-hidden="true"/>{saveStatus}</span></div>
       <nav className="workspace-tabs" aria-label="Workspace views" role="tablist" onKeyDown={event => { if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return; const items = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role=tab]')]; const index = items.indexOf(document.activeElement as HTMLButtonElement); const next = items[(index + (event.key === 'ArrowRight' ? 1 : -1) + items.length) % items.length]; next.focus(); next.click(); event.preventDefault() }}>{tabs.map(([id, label, Icon]) => <button key={id} role="tab" aria-selected={active === id} aria-controls={`workspace-${id}`} tabIndex={active === id ? 0 : -1} onClick={() => {setFocusMode(false);setActive(id)}} className={active === id ? 'active' : ''}><Icon size={15} aria-hidden="true"/>{label}{id === 'analyze' && schema.tables.length > 0 && <span className="tab-dot" aria-hidden="true"/>}</button>)}</nav>
@@ -134,7 +138,7 @@ const Workspace=memo(function Workspace({ saveStatus,onAppearance,onHome }: { sa
     </Suspense></main>
     {showProjects && <ProjectDialog onClose={closeProjects} onImport={() => importRef.current?.click()}/>}
     <Suspense fallback={null}>{commandsOpen&&<CommandPalette commands={commands} onClose={closeCommands}/>}</Suspense>
-  </div>
+  </m.div>
 })
 
 function ExportMenu({ onErd }: { onErd(format: 'png'|'svg'): void }) {

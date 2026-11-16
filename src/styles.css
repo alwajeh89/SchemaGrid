@@ -3,7 +3,7 @@
 :root {
   color-scheme:dark; --background:#11161c; --foreground:#e4edef; --surface:#1b232b; --surface-elevated:#202a33; --surface-raised:#293640;
   --border:#3a4753; --muted-foreground:#b1bec7; --faint:#99aab6; --primary:#65cfb9; --primary-hover:#7bdbc7; --primary-foreground:#102c28; --accent:#29413d;
-  --destructive:#f098a6; --warning:#e0c184; --info:#a3bde0; --provenance:#c6ade5; --erd-edge:#91a5b8; --erd-node-header:#2c3946;
+  --destructive:#f098a6; --warning:#e0c184; --info:#a3bde0; --provenance:#7adbc6; --erd-edge:#91a5b8; --erd-node-header:#2c3946;
   --bg:var(--background); --text:var(--foreground); --surface2:var(--surface-elevated); --surface3:var(--surface-raised); --muted:var(--muted-foreground);
   --teal:var(--primary); --teal2:var(--primary-hover); --teal-soft:var(--accent); --red:var(--destructive); --amber:var(--warning); --blue:var(--info); --purple:var(--provenance); --edge:var(--erd-edge); --node-header:var(--erd-node-header);
   --shadow:0 12px 32px color-mix(in srgb,var(--bg) 35%,transparent); --radius:8px; --panel-header-height:48px; --panel-padding:16px; --control-height:34px;
