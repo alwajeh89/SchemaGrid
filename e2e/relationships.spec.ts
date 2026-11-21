@@ -214,7 +214,9 @@ test('all four themes retain exact field anchors and unobstructed relationship h
     await expect(keyboardEdge).toBeFocused()
     await page.keyboard.press('Space'); await expect(page.locator('.relationship-path.selected')).toHaveCount(1)
     await page.getByLabel('Search tables').focus(); await expect(page.getByLabel('Search tables')).toBeFocused()
-    await page.locator('.react-flow__pane').click({ position: { x: 15, y: 15 } })
+    const pane = page.locator('.react-flow__pane')
+    const canvas = (await pane.boundingBox())!
+    await pane.click({ position: { x: 15, y: canvas.height - 20 } })
     await expect(page.locator('.relationship-path.selected')).toHaveCount(0); await page.mouse.move(10, 10)
   }
   await page.getByRole('button', { name: 'Reset view', exact: true }).click(); await page.waitForTimeout(260)

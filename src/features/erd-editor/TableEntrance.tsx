@@ -1,34 +1,44 @@
 import { useNodesInitialized } from '@xyflow/react'
 import { animate, useReducedMotion } from 'motion/react'
-import { useEffect, useRef } from 'react'
+import { useLayoutEffect, type RefObject } from 'react'
 
-/** Runs once per measured node. Geometry, handles and React Flow transforms are never animated. */
-export function TableEntrance({ schemaId, tableIds, pending }: { schemaId: string; tableIds: string; pending: boolean }) {
-  const initialized = useNodesInitialized()
+let lastRevealedGeneration: number | undefined
+
+/** The generation counter belongs to one workspace store and also survives view changes. */
+export function TableEntrance({ canvas, generation, ready }: {
+  canvas: RefObject<HTMLDivElement>
+  generation: number
+  ready: boolean
+}) {
+  const initialized = useNodesInitialized({ includeHiddenNodes: true })
   const reduced = useReducedMotion()
-  const seen = useRef({ schemaId, ids: new Set<string>() })
-  useEffect(() => {
-    if (seen.current.schemaId !== schemaId) seen.current = { schemaId, ids: new Set() }
-    if (pending || !initialized) return
-    const tables = [...document.querySelectorAll<HTMLElement>('#erd-export .table-node')]
-    const animations: ReturnType<typeof animate>[] = []
-    const entering: HTMLElement[] = []
-    const surfaces: HTMLElement[] = []
-    tables.forEach((table, index) => {
-      const id = table.dataset.tableId!
-      if (seen.current.ids.has(id)) return
-      seen.current.ids.add(id)
-      if (reduced) return
-      const delay = Math.min(index * .035, .24)
-      table.style.setProperty('--entrance-delay', `${delay}s`)
-      if (tables.length <= 50) { table.dataset.entering = 'true'; entering.push(table) }
-      for (const surface of table.querySelectorAll<HTMLElement>(':scope > .table-node-head,:scope > .table-cols')) {
-        surfaces.push(surface)
-        const animation = animate(surface, { opacity: [.45, 1] }, { delay, duration: tables.length > 50 ? .18 : .32 })
-        animations.push(animation)
-      }
-    })
-    return () => { animations.forEach(animation => animation.stop()); surfaces.forEach(surface => surface.style.removeProperty('opacity')); entering.forEach(table => { delete table.dataset.entering; table.style.removeProperty('--entrance-delay') }) }
-  }, [initialized, pending, reduced, schemaId, tableIds])
-  return null
+
+  useLayoutEffect(() => {
+    const root = canvas.current
+    if (!root || !initialized || !ready || lastRevealedGeneration === generation) return
+    lastRevealedGeneration = generation
+    if (reduced) return
+
+    const cue = root.querySelector<HTMLElement>('.diagram-entrance-cue')!
+    const animations = [animate(cue, { opacity: [0, .48, 0] }, { duration: .52 })]
+    const layers = root.querySelectorAll<HTMLElement>('.table-entrance-layer')
+    if (layers.length < 50) {
+      const stagger = layers.length < 10 ? .036 : .014
+      layers.forEach((layer, index) => {
+        layer.style.opacity = '.65'
+        animations.push(animate(layer, { opacity: [.65, 0] }, {
+          delay: Math.min(index * stagger, .32),
+          duration: .34,
+          ease: [.2, .7, .2, 1],
+        }))
+      })
+    }
+    return () => {
+      animations.forEach(animation => animation.stop())
+      cue.style.removeProperty('opacity')
+      layers.forEach(layer => layer.style.removeProperty('opacity'))
+    }
+  }, [canvas, generation, initialized, ready, reduced])
+
+  return <div className="diagram-entrance-cue" aria-hidden="true"/>
 }

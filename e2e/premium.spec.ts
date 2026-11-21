@@ -147,9 +147,9 @@ test('shows a coherent dark and light workspace across all major tools', async (
   const sourceResizer = page.getByRole('separator', { name: 'Resize JSON panel' })
   await sourceResizer.focus()
   await page.keyboard.press('ArrowRight')
-  await expect(sourceResizer).toHaveAttribute('aria-valuenow', '300')
+  await expect(sourceResizer).toHaveAttribute('aria-valuenow', '348')
   await page.keyboard.press('ArrowLeft')
-  await expect(sourceResizer).toHaveAttribute('aria-valuenow', '280')
+  await expect(sourceResizer).toHaveAttribute('aria-valuenow', '328')
   // The inspector is contextual: closing it clears the selection, and selecting a table reopens it.
   await page.getByRole('button', { name: 'Close inspector' }).click()
   await expect(page.locator('.inspector')).toHaveCount(0)

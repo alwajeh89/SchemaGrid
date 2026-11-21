@@ -1,0 +1,29 @@
+{
+  "count": 5,
+  "size": [
+    390,
+    844
+  ],
+  "panels": "none",
+  "tallFields": true,
+  "frames": [
+    {
+      "transform": "translate(19.7262px, 147.992px) scale(0.261408)",
+      "zoom": 0.261408,
+      "nodes": 5,
+      "edges": 3,
+      "pane": [
+        390,
+        663
+      ],
+      "margins": [
+        26,
+        154.26568603515625,
+        26,
+        154.265625
+      ]
+    }
+  ],
+  "relationships": 3,
+  "maxEndpointErrorPx": 0.000021579186437577746
+}

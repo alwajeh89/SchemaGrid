@@ -11,7 +11,7 @@ async function load(page: Page, degree: number, sameSide = false) {
   await expect(page.locator('.relationship-path')).toHaveCount(degree)
   await page.getByLabel('Search tables').fill('organization'); await page.getByLabel('Search tables').press('Enter')
   await expect(page.locator('.table-node.selected')).toContainText('organization')
-  await page.waitForTimeout(270)
+  await expect(page.locator('.search-navigation-status')).toHaveText('Centered on organization')
 }
 async function model(page: Page) {
   return page.evaluate(async () => {

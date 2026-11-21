@@ -6,8 +6,8 @@ export function editorTheme(id: ThemeId) {
   const theme=THEMES[id];const p=theme.palette;const hex=(value:string)=>value.slice(1)
   return {base:theme.dark?'vs-dark' as const:'vs' as const,inherit:true,rules:[
     {token:'comment',foreground:hex(p.faint)},{token:'keyword',foreground:hex(p.blue)},
-    {token:'string',foreground:hex(p.accent)},{token:'string.key.json',foreground:hex(p.blue)},
-    {token:'string.value.json',foreground:hex(p.accent)},{token:'number',foreground:hex(p.amber)},
+    {token:'string',foreground:hex(p.muted)},{token:'string.key.json',foreground:hex(p.text)},
+    {token:'string.value.json',foreground:hex(p.blue)},{token:'number',foreground:hex(p.amber)},
     // Monaco's default SQL operator color (#778899) fails WCAG AA contrast on these surfaces.
     {token:'operator.sql',foreground:hex(p.muted)},{token:'predefined.sql',foreground:hex(p.muted)},
   ],colors:{
@@ -16,6 +16,9 @@ export function editorTheme(id: ThemeId) {
     'editor.selectionBackground':p.selection,'editor.inactiveSelectionBackground':p.raised,
     'editor.lineHighlightBackground':p.elevated,'editorCursor.foreground':p.accent,
     'editorIndentGuide.background1':p.border,'editorIndentGuide.activeBackground1':p.edge,
+    'editorBracketHighlight.foreground1':p.muted,'editorBracketHighlight.foreground2':p.blue,
+    'editorBracketHighlight.foreground3':p.amber,'editorBracketHighlight.foreground4':p.text,
+    'editorBracketHighlight.foreground5':p.muted,'editorBracketHighlight.foreground6':p.blue,
     'editorWidget.background':p.elevated,'editorWidget.border':p.border,'editorWhitespace.foreground':p.border,
     'scrollbarSlider.background':`${p.edge}40`,'scrollbarSlider.hoverBackground':`${p.edge}70`,
   }}

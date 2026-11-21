@@ -1,0 +1,124 @@
+{
+  "measurements": [
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "theme": "graphite-pro",
+      "tableWidth": 304,
+      "headerHeight": 43,
+      "rowHeight": 32,
+      "inlineSearch": true,
+      "toolbarFits": true,
+      "logo": true,
+      "fonts": [
+        true,
+        true
+      ]
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "theme": "graphite-pro",
+      "tableWidth": 304,
+      "headerHeight": 43,
+      "rowHeight": 32,
+      "inlineSearch": true,
+      "toolbarFits": true,
+      "logo": true,
+      "fonts": [
+        true,
+        true
+      ]
+    },
+    {
+      "size": [
+        1366,
+        768
+      ],
+      "theme": "graphite-pro",
+      "tableWidth": 304,
+      "headerHeight": 43,
+      "rowHeight": 32,
+      "inlineSearch": true,
+      "toolbarFits": true,
+      "logo": true,
+      "fonts": [
+        true,
+        true
+      ]
+    },
+    {
+      "size": [
+        1024,
+        768
+      ],
+      "theme": "graphite-pro",
+      "tableWidth": 304,
+      "headerHeight": 43,
+      "rowHeight": 32,
+      "inlineSearch": true,
+      "toolbarFits": true,
+      "logo": true,
+      "fonts": [
+        true,
+        true
+      ]
+    },
+    {
+      "size": [
+        768,
+        1024
+      ],
+      "theme": "graphite-pro",
+      "tableWidth": 304,
+      "headerHeight": 43,
+      "rowHeight": 32,
+      "inlineSearch": true,
+      "toolbarFits": true,
+      "logo": true,
+      "fonts": [
+        true,
+        true
+      ]
+    },
+    {
+      "size": [
+        390,
+        844
+      ],
+      "theme": "graphite-pro",
+      "tableWidth": 304,
+      "headerHeight": 43,
+      "rowHeight": 32,
+      "inlineSearch": true,
+      "toolbarFits": true,
+      "logo": true,
+      "fonts": [
+        true,
+        true
+      ]
+    },
+    {
+      "size": [
+        1440,
+        900
+      ],
+      "theme": "light-studio",
+      "tableWidth": 304,
+      "headerHeight": 43,
+      "rowHeight": 32,
+      "inlineSearch": true,
+      "toolbarFits": true,
+      "logo": true,
+      "fonts": [
+        true,
+        true
+      ]
+    }
+  ],
+  "errors": []
+}

@@ -117,7 +117,7 @@ export function SmartSearch({ schema, onFocusTable }: { schema: DatabaseSchema; 
   const fieldQuery = dot >= 0 ? query.slice(dot + 1) : query
   const tableQuery = dot >= 0 ? query.slice(0, dot) : query
   return <>
-    <div className={`diagram-search smart-search ${open ? 'is-open' : ''}`}>
+    <div className={`smart-search ${open ? 'is-open' : ''}`}>
       <Search size={14} aria-hidden="true"/>
       <input ref={input} aria-label="Search tables" title="Search tables and columns · Ctrl / ⌘ Shift F" placeholder="Find tables or columns…" role="combobox" aria-autocomplete="list" aria-expanded={open} aria-controls={open ? listId : undefined} aria-activedescendant={open && visible.length ? `${listId}-${activeIndex}` : undefined} value={query}
         onFocus={() => { if (skipFocusOpen.current) { skipFocusOpen.current = false; return } setOpen(true) }} onChange={event => { cancelNavigation(); setQuery(event.target.value); setActive(0); setMessage(''); clearHighlight(); setOpen(true) }}

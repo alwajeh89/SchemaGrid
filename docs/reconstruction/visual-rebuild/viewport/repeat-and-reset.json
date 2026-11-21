@@ -1,0 +1,38 @@
+{
+  "initial": "translate(199.5px, 118.5px) scale(1)",
+  "manual": "translate(190px, 46.7px) scale(1.2)",
+  "repeated": [
+    {
+      "transform": "translate(60.2931px, 64.8679px) scale(0.774427)",
+      "zoom": 0.774427,
+      "nodes": 5,
+      "edges": 3,
+      "pane": [
+        744,
+        685
+      ],
+      "margins": [
+        51,
+        83.45416259765625,
+        51,
+        83.45416259765625
+      ]
+    }
+  ],
+  "reset": {
+    "transform": "translate(57.37px, 62.26px) scale(0.7817)",
+    "zoom": 0.7817,
+    "nodes": 5,
+    "edges": 3,
+    "pane": [
+      744,
+      685
+    ],
+    "margins": [
+      47.989593505859375,
+      81.02079772949219,
+      47.9810791015625,
+      81.0218505859375
+    ]
+  }
+}

@@ -15,6 +15,7 @@ import {
   useReactFlow,
   useStoreApi,
   useViewport,
+  type Viewport,
   useUpdateNodeInternals,
 } from '@xyflow/react'
 import {
@@ -58,6 +59,7 @@ import { NodePort, prepareNodePorts } from './nodePorts'
 import { GeometryDiagnostics, MeasuredDimensions, affectedDragConflicts, collisionIds, finalizeManualMove, hasHardConflicts, inspectGeometry, layoutAndRepair, makeRoomForCrowdedFields, previewDragRouting, repairGeometry } from './geometry'
 import { centeredViewport, diagramBounds } from './viewportFraming'
 import { SmartSearch } from '../erd-search/SmartSearch'
+import { InitialViewport } from './InitialViewport'
 import { TableEntrance } from './TableEntrance'
 
 type TableNodeData = {
@@ -84,13 +86,14 @@ const TableNode = memo(({ id, data }: NodeProps<TableFlowNode>) => {
   const updateInternals = useUpdateNodeInternals()
   useEffect(() => { const frame = requestAnimationFrame(() => updateInternals(id)); return () => cancelAnimationFrame(frame) }, [id, data.ports, data.table.columns, updateInternals])
   return <div data-table-id={data.table.id} className={`table-node ${data.selected ? 'selected' : ''} ${data.related ? 'related' : ''} ${data.dimmed ? 'dimmed' : ''} ${data.compact ? 'compact' : ''} ${data.colliding ? 'collision' : ''}`}>
-  <div className="table-node-head"><span className="table-glyph"><Table2 size={14}/></span><strong aria-label={data.table.name} title={data.table.name}>{data.table.name}</strong><span>{data.table.columns.length} cols</span></div>
+  <div className="table-node-head"><span className="table-glyph"><Table2 size={15} aria-hidden="true"/></span><strong aria-label={data.table.name}>{data.table.name}</strong><span>{data.table.columns.length} {data.table.columns.length === 1 ? 'field' : 'fields'}</span></div>
   <div className="table-cols">{data.table.columns.map(column => { const foreignKey = data.foreignKeyColumnIds.includes(column.id); return <div data-column-id={column.id} className={`table-col ${data.highlightedColumnIds.includes(column.id) ? 'connection-highlight' : ''}`} key={column.id}>
     <Handle id={`${column.id}:target-left`} type="target" position={Position.Left} className="column-handle connection-port" aria-hidden="true"/>
     <span className={`key-slot ${column.primaryKey ? 'primary' : foreignKey ? 'foreign' : ''}`} role={column.primaryKey || foreignKey ? 'img' : undefined} aria-label={column.primaryKey ? 'Primary key' : foreignKey ? 'Foreign key' : undefined}>{column.primaryKey ? <KeyRound size={11}/> : foreignKey ? <Link2 size={11}/> : null}</span>
-    <span className="col-name" aria-label={column.name} title={column.name}>{column.name}</span><code>{column.dataType}</code><span className={`nullability ${column.nullable ? 'nullable' : 'required'}`}>{column.nullable ? 'NULL' : 'NN'}</span>
+    <span className="col-name" aria-label={column.name}>{column.name}</span><code>{column.dataType}</code><span className="nullability">{column.nullable ? 'NULL' : 'NOT NULL'}</span>
     <Handle id={`${column.id}:source-right`} type="source" position={Position.Right} className="column-handle connection-port" aria-hidden="true"/>
   </div>})}</div>
+  <div className="table-entrance-layer" aria-hidden="true"/>
   {relationshipPorts(data.ports)}
 </div> },(before,after)=>{
   const a=before.data,b=after.data
@@ -120,7 +123,6 @@ function ZoomDetail() {
   return null
 }
 
-const WORKING_FIT_OPTIONS = { padding: .2, minZoom: .85, maxZoom: 1.05 }
 const animationDuration = (milliseconds: number) => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : milliseconds
 const columnIdFromHandle = (table: Table | undefined, id: string, endpoint: 'source' | 'target') => table?.columns.find(column => id === `${column.id}:${endpoint}-${endpoint === 'source' ? 'right' : 'left'}`)?.id
 
@@ -202,7 +204,6 @@ function DiagramTools({ schema, routing, displaySchema = schema, displayRouting 
     } finally {exportController.current=undefined;useAppStore.setState({diagramExportBusy:false})}
   },[displaySchema,displayRouting,diagram.relationshipLabels,layoutPending,notify,projectName])
   useEffect(() => { const listener = (event: Event) => void exportDiagram((event as CustomEvent<DiagramExportFormat>).detail); window.addEventListener('schemagrid:export-diagram', listener); return () => window.removeEventListener('schemagrid:export-diagram', listener) }, [exportDiagram])
-  useEffect(() => { if (diagram.viewport || layoutPending || !flow.viewportInitialized) return; const frame = requestAnimationFrame(() => { const table = schema.tables.find(table => table.id === selectedTableId) ?? schema.tables[0]; if(table) void flow.setCenter(table.position.x + TABLE_NODE_WIDTH / 2,table.position.y + tableNodeHeight(table.columns.length) / 2,{zoom:.95}) }); return () => cancelAnimationFrame(frame) }, [diagram.viewport, schema.tables, selectedTableId, flow, layoutPending])
   // Toolbar menus behave like menus: one open at a time, closed by an outside click or Escape.
   const toolbarRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -216,6 +217,7 @@ function DiagramTools({ schema, routing, displaySchema = schema, displayRouting 
   }, [])
   return <>
     <div ref={toolbarRef} className="diagram-toolbar" aria-label="Diagram toolbar">
+      <span className="diagram-toolbar-title"><Network size={15} aria-hidden="true"/> Diagram</span>
       <SmartSearch schema={schema} onFocusTable={setFocusedTableId}/>
       <Button className="auto-layout-button" aria-label="Auto layout" disabled={layoutBusy || layoutPending} onClick={() => void runLayout()}><LayoutDashboard size={15}/><span>{layoutBusy || layoutPending ? 'Arranging…' : 'Auto layout'}</span></Button>
       <details className="diagram-layout"><summary aria-label="Layout options" title="Layout direction & spacing"><ChevronDown size={14}/></summary><div><span className="menu-label">DIRECTION</span>{([['balanced','Balanced',Network],['horizontal','Horizontal',Columns3],['vertical','Vertical',Rows3]] as const).map(([direction,label,Icon]) => <button key={direction} aria-label={`Use ${direction} layout`} aria-pressed={diagram.layoutDirection === direction} onClick={() => setDiagram({ layoutDirection: direction })}><Icon size={15}/> {label}{diagram.layoutDirection === direction && <Check size={14} className="menu-check"/>}</button>)}<span className="menu-label">SPACING</span><label>Table spacing<select aria-label="Table spacing" value={diagram.nodeSpacing} onChange={event => setDiagram({nodeSpacing:Number(event.target.value)})}><option value={48}>Compact</option><option value={72}>Comfortable</option><option value={88}>Balanced</option><option value={112}>Airy</option><option value={128}>Spacious</option></select></label><label>Node clearance<select aria-label="Edge clearance" value={diagram.edgeClearance} onChange={event => setDiagram({edgeClearance:Number(event.target.value)})}>{[16,22,24,28,40,56].map(value => <option key={value} value={value}>{value} px</option>)}</select></label><p className="menu-hint">Applied by Auto layout.</p></div></details>
@@ -223,7 +225,11 @@ function DiagramTools({ schema, routing, displaySchema = schema, displayRouting 
       <details className="diagram-options"><summary aria-label="Diagram display settings" title="Display & diagnostics"><Settings2 size={16}/>{hasHardConflicts(diagnostics) && <span className="menu-alert" aria-hidden="true"/>}</summary><div><span className="menu-label">DISPLAY</span><button onClick={() => setDiagram({ relationshipLabels: !diagram.relationshipLabels })} aria-label={diagram.relationshipLabels ? 'Hide relationship labels' : 'Show relationship labels'}>{diagram.relationshipLabels ? <Eye size={15}/> : <EyeOff size={15}/>} Relationship labels <span>{diagram.relationshipLabels ? 'On' : 'Off'}</span></button><button aria-label={diagram.grid ? 'Hide grid' : 'Show grid'} onClick={() => setDiagram({grid:!diagram.grid})}><Grid3X3 size={15}/> Canvas grid <span>{diagram.grid ? 'On' : 'Off'}</span></button><span className="menu-label">RELATIONSHIPS</span><p className="menu-hint">{schema.relationships.length} relationship{schema.relationships.length === 1 ? '' : 's'}, each drawn individually.{diagnostics.constrainedEndpointIds.length > 0 && <> {diagnostics.constrainedEndpointIds.length} sit at a crowded field row; Auto layout adds room.</>}</p><details className="diagram-diagnostics"><summary aria-label="Routing diagnostics" title="Routing diagnostics"><Info size={15}/> Routing diagnostics <span>{hasHardConflicts(diagnostics) ? 'Issues' : 'Clean'}</span></summary><div><dl><dt>Action</dt><dd>{diagnostics.origin.toLowerCase().replaceAll('_',' ')}</dd><dt>Table overlaps</dt><dd>{diagnostics.overlappingTableIds.length}</dd><dt>Blocked connections</dt><dd>{diagnostics.blockedRelationshipIds.length}</dd><dt>Table intersections</dt><dd>{diagnostics.intersectingRelationshipIds.length}</dd><dt>Clearance issues</dt><dd>{diagnostics.insufficientClearanceIds.length}</dd><dt>Parallel overlaps</dt><dd>{diagnostics.parallelOverlaps}</dd><dt>Crowded endpoints</dt><dd>{diagnostics.constrainedEndpointIds.length}</dd><dt>Repair passes</dt><dd>{diagnostics.passes}</dd></dl>{diagnostics.budgetExhausted && <p>The local repair limit was reached. The safest result was retained.</p>}{diagnostics.blockedRelationshipIds.length > 0 && <p>Some routes remain blocked. Auto layout can reposition tables to create more space.</p>}</div></details></div></details>
       <details className="diagram-export"><summary title="Export diagram" aria-label="Export diagram"><ImageDown size={15}/><span>Export</span></summary><div><button disabled={exportBusy||layoutPending} onClick={() => void exportDiagram('png')}>PNG · full diagram · 2×</button><button disabled={exportBusy||layoutPending} onClick={() => void exportDiagram('svg')}>SVG · full diagram</button></div></details>
     </div>
-    <div className="canvas-navigation" aria-label="Canvas navigation"><span className="diagram-count">{schema.tables.length} {schema.tables.length === 1 ? 'table' : 'tables'} · {schema.relationships.length} {schema.relationships.length === 1 ? 'relationship' : 'relationships'}</span><span className="toolbar-spacer" aria-hidden="true"/><IconButton label={focusedTableId ? 'Clear table focus' : 'Focus selected table'} aria-pressed={Boolean(focusedTableId)} disabled={!selectedTableId && !focusedTableId} onClick={() => focusedTableId ? setFocusedTableId(undefined) : selectedTableId && focusTable(selectedTableId)}><Focus size={15}/></IconButton><IconButton label={selectedRelationshipId ? 'Fit selected relationship' : 'Fit table neighborhood'} disabled={!selectedRelationshipId && !selectedTableId && !focusedTableId} onClick={fitNeighborhood}><ScanSearch size={15}/></IconButton><span className="tool-divider" aria-hidden="true"/><IconButton label="Zoom out" onClick={() => flow.zoomOut({duration:animationDuration(180)})}><ZoomOut size={15}/></IconButton><span className="zoom-level">{Math.round(viewport.zoom*100)}%</span><IconButton label="Zoom in" onClick={() => flow.zoomIn({duration:animationDuration(180)})}><ZoomIn size={15}/></IconButton><span className="tool-divider" aria-hidden="true"/><Button className="reset-view-button" aria-label="Reset view" title="Center the whole diagram in view" onClick={() => void resetView()}><RotateCcw size={14}/><span>Reset view</span></Button>{onToggleFocusMode && <IconButton label={focusMode ? 'Exit focus mode' : 'Enter focus mode'} aria-pressed={Boolean(focusMode)} onClick={onToggleFocusMode}>{focusMode ? <Minimize2 size={15}/> : <Maximize2 size={15}/>}</IconButton>}</div>
+    <div className="canvas-navigation" aria-label="Canvas navigation"><span className="diagram-count">
+      <span><Table2 size={12} aria-hidden="true"/>{schema.tables.length}<span className="diagram-count-unit"> {schema.tables.length === 1 ? 'table' : 'tables'}</span></span>
+      <i aria-hidden="true"/>
+      <span><Network size={12} aria-hidden="true"/>{schema.relationships.length}<span className="diagram-count-unit"> {schema.relationships.length === 1 ? 'relationship' : 'relationships'}</span></span>
+    </span><span className="toolbar-spacer" aria-hidden="true"/><IconButton label={focusedTableId ? 'Clear table focus' : 'Focus selected table'} aria-pressed={Boolean(focusedTableId)} disabled={!selectedTableId && !focusedTableId} onClick={() => focusedTableId ? setFocusedTableId(undefined) : selectedTableId && focusTable(selectedTableId)}><Focus size={15}/></IconButton><IconButton label={selectedRelationshipId ? 'Fit selected relationship' : 'Fit table neighborhood'} disabled={!selectedRelationshipId && !selectedTableId && !focusedTableId} onClick={fitNeighborhood}><ScanSearch size={15}/></IconButton><span className="tool-divider" aria-hidden="true"/><IconButton label="Zoom out" onClick={() => flow.zoomOut({duration:animationDuration(180)})}><ZoomOut size={15}/></IconButton><span className="zoom-level">{Math.round(viewport.zoom*100)}%</span><IconButton label="Zoom in" onClick={() => flow.zoomIn({duration:animationDuration(180)})}><ZoomIn size={15}/></IconButton><span className="tool-divider" aria-hidden="true"/><Button className="reset-view-button" aria-label="Reset view" title="Center the whole diagram in view" onClick={() => void resetView()}><RotateCcw size={14}/><span>Reset view</span></Button>{onToggleFocusMode && <IconButton label={focusMode ? 'Exit focus mode' : 'Enter focus mode'} aria-pressed={Boolean(focusMode)} onClick={onToggleFocusMode}>{focusMode ? <Minimize2 size={15}/> : <Maximize2 size={15}/>}</IconButton>}</div>
     {exportFeedback&&<div className={`diagram-export-status ${exportBusy?'busy':''}`} role="status" aria-label="Diagram export status"><span>{exportBusy&&<span className="loader"/>}{exportFeedback.message}</span><div>{exportBusy?<Button onClick={()=>exportController.current?.abort()}>Cancel export</Button>:<>{exportFeedback.offer?.safe&&<Button onClick={()=>void exportDiagram('png',exportFeedback.offer!.scale)}>Export lower-resolution PNG · {exportFeedback.offer.scale}× · {exportFeedback.offer.width} × {exportFeedback.offer.height}</Button>}{exportFeedback.offer&&<Button onClick={()=>void exportDiagram('svg')}>Export vector SVG</Button>}<Button variant="ghost" onClick={()=>setExportFeedback(undefined)}>Dismiss export message</Button></>}</div></div>}
   </>
 }
@@ -234,6 +240,16 @@ export function ErdPanel() {
   const setFocusMode = useAppStore(state => state.setFocusMode)
   const schema = useAppStore(state => state.schema)
   const projectId = useAppStore(state => state.projectId)
+  const generation = useAppStore(state => state.cameraGeneration)
+  const canvasRef = useRef<HTMLDivElement>(null)
+  const [framedGeneration, setFramedGeneration] = useState<number>()
+  const cameraReady = generation === framedGeneration
+  const revealDiagram = useCallback((viewport: Viewport) => {
+    const state = useAppStore.getState()
+    if (state.cameraGeneration !== generation) return
+    state.setDiagram({ viewport })
+    setFramedGeneration(generation)
+  }, [generation])
   const selectedTableId = useAppStore(state => state.selectedTableId)
   const selectedRelationshipId = useAppStore(state => state.selectedRelationshipId)
   const diagram = useAppStore(state => state.diagram)
@@ -275,7 +291,16 @@ export function ErdPanel() {
   const pendingPosition = useRef<{ id: string; position: RoutePoint }>()
   const options = useMemo(() => ({ direction: diagram.layoutDirection, spacing: diagram.nodeSpacing, clearance: diagram.edgeClearance }), [diagram.layoutDirection, diagram.nodeSpacing, diagram.edgeClearance])
   useEffect(() => () => { if(dragFrame.current !== undefined) cancelAnimationFrame(dragFrame.current) }, [])
-  useEffect(() => { if (interactionOrigin === 'INITIAL_GENERATION' || interactionOrigin === 'AUTO_LAYOUT' || interactionOrigin === 'PROJECT_RESTORE') { setDragWarning(undefined); setDragPosition(undefined); dragRef.current = undefined } }, [interactionOrigin, projectId])
+  useEffect(() => {
+    setFocusedTableId(undefined)
+    setHoveredRelationship(undefined)
+  }, [generation])
+  useEffect(() => {
+    if (interactionOrigin !== 'INITIAL_GENERATION' && interactionOrigin !== 'AUTO_LAYOUT' && interactionOrigin !== 'PROJECT_RESTORE') return
+    setDragWarning(undefined)
+    setDragPosition(undefined)
+    dragRef.current = undefined
+  }, [interactionOrigin, generation])
   const visualTables = useMemo(() => dragPosition ? schema.tables.map(table => table.id === dragPosition.id ? { ...table, position: dragPosition.position } : table) : schema.tables, [schema.tables, dragPosition])
   const visualSchema = useMemo(() => visualTables === schema.tables ? schema : { ...schema, tables: visualTables }, [schema, visualTables])
   const selectedRelationship = useMemo(() => schema.relationships.find(relationship => relationship.id === selectedRelationshipId), [schema.relationships, selectedRelationshipId])
@@ -389,11 +414,12 @@ export function ErdPanel() {
       const box = edge.getBoundingClientRect(); setHoveredRelationship({ id, anchor: { x: box.x + box.width / 2, y: box.y + box.height / 2 } })
     }
   }}>
-    <div className="flow-wrap" role="region" aria-label="Interactive entity relationship diagram">{schema.tables.length === 0 ? <div className="flow-empty"><Table2 size={32}/><strong>No tables yet</strong><span>Generate a schema from JSON or add a table.</span><Button onClick={createTable}><Plus size={14}/> Add table</Button></div> : <ReactFlowProvider key={projectId}>
+    <div ref={canvasRef} className="flow-wrap" data-camera={cameraReady ? 'ready' : 'preparing'} role="region" aria-label="Interactive entity relationship diagram">{schema.tables.length === 0 ? <div className="flow-empty"><div className="flow-empty-icon"><Table2 size={25} aria-hidden="true"/></div><strong>No tables yet</strong><span>Generate a schema from JSON or add a table.</span><Button onClick={createTable}><Plus size={14}/> Add table</Button></div> : <ReactFlowProvider key={generation}>
       <DiagramTools schema={schema} routing={baselineRouting} displaySchema={visualSchema} displayRouting={routing} focusedTableId={focusedTableId} setFocusedTableId={setFocusedTableId} diagnostics={diagnostics} onAddTable={createTable} focusMode={focusMode} onToggleFocusMode={() => setFocusMode(!focusMode)}/>
       <ReactFlow<TableFlowNode, RelationshipFlowEdge>
       nodes={layoutPending ? [] : nodes} edges={layoutPending ? [] : edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes}
-      defaultViewport={diagram.viewport} fitViewOptions={WORKING_FIT_OPTIONS} minZoom={.12} maxZoom={2.2}
+      style={cameraReady ? undefined : { opacity: 0, visibility: 'hidden', pointerEvents: 'none' }}
+      defaultViewport={diagram.viewport} minZoom={.12} maxZoom={2.2}
       onConnect={connect} onNodeClick={(_, node) => selectTable(node.id)} onEdgeClick={(_, edge) => selectRelationship(edge.id)}
       onNodesChange={changes => { const selection = changes.find(change => change.type === 'select' && change.selected); if (selection?.type === 'select') selectTable(selection.id) }}
       onEdgesChange={changes => { const selection = changes.find(change => change.type === 'select' && change.selected); if (selection?.type === 'select') selectRelationship(selection.id); else if (changes.some(change => change.type === 'select' && !change.selected && change.id === selectedRelationshipId)) selectRelationship(undefined) }}
@@ -407,14 +433,15 @@ export function ErdPanel() {
       }}
       onEdgeMouseLeave={(_, edge) => setHoveredRelationship(previous => previous?.id === edge.id ? undefined : previous)}
       onNodeDragStart={(_, node) => startDrag(node)} onNodeDrag={(_, node) => previewDrag(node)} onNodeDragStop={(_, node) => endDrag(node)}
-      onMoveEnd={(_, viewport) => setDiagram({ viewport })} deleteKeyCode={null}
+      onMoveEnd={(_, viewport) => { if (cameraReady && useAppStore.getState().cameraGeneration === generation) setDiagram({ viewport }) }} deleteKeyCode={null}
       colorMode={THEMES[theme].dark ? 'dark' : 'light'} nodesDraggable nodesConnectable edgesReconnectable={false} elevateEdgesOnSelect={false}>
       {diagram.grid && <Background variant={BackgroundVariant.Dots} bgColor="var(--erd-background)" color="var(--erd-grid)" gap={22} size={1}/>}
       </ReactFlow>
+      {!layoutPending && !cameraReady && <InitialViewport tables={schema.tables} routing={baselineRouting} restored={diagram.viewport} onReady={revealDiagram}/>}
       <ZoomDetail/>
-      <TableEntrance schemaId={`${schema.id}:${schema.metadata.createdAt}`} tableIds={schema.tables.map(table => table.id).join('|')} pending={layoutPending}/>
+      <TableEntrance canvas={canvasRef} generation={generation} ready={cameraReady && interactionOrigin === 'INITIAL_GENERATION'}/>
       {hoveredRelationship && hoveredDetails && !dragPosition && !layoutPending && <RelationshipTooltip {...hoveredDetails} anchor={hoveredRelationship.anchor} viewport={diagram.viewport} appearance={theme}/>}
-      {layoutPending && <div className="layout-progress" role="status"><span className="loader"/>Preparing a clear diagram…</div>}
+      {(layoutPending || !cameraReady) && <div className="layout-progress" role="status"><span className="loader"/>Preparing a clear diagram…</div>}
       {!dragWarning && !layoutPending && !dragPosition && diagnostics.constrainedEndpointIds.length > 0 && dismissedCrowding !== crowdedKey && <div className="drag-warning crowding-notice" role="status" aria-label="Crowded relationships"><span>{diagnostics.constrainedEndpointIds.length} relationship{diagnostics.constrainedEndpointIds.length === 1 ? ' has' : 's have'} no free fan slot at a busy field and {diagnostics.constrainedEndpointIds.length === 1 ? 'is' : 'are'} drawn at the field row.</span><div><Button onClick={makeRoom}>Make room</Button><Button variant="ghost" onClick={() => setDismissedCrowding(crowdedKey)}>Dismiss</Button></div></div>}
       {dragWarning && !layoutPending && <div className="drag-warning" role="status" aria-label="Move conflict"><span>Some connections need more space after moving this table.</span><div><Button onClick={fixMove}>Fix Automatically</Button><Button onClick={undoMove}>Undo Move</Button><Button variant="ghost" onClick={() => setDragWarning(undefined)}>Dismiss</Button></div></div>}
     </ReactFlowProvider>}</div>

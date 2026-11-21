@@ -1,0 +1,28 @@
+{
+  "count": 108,
+  "size": [
+    1366,
+    768
+  ],
+  "panels": "none",
+  "frames": [
+    {
+      "transform": "translate(400.438px, 37.8004px) scale(0.133316)",
+      "zoom": 0.133316,
+      "nodes": 108,
+      "edges": 72,
+      "pane": [
+        1366,
+        581
+      ],
+      "margins": [
+        398.8377990722656,
+        41,
+        398.8377685546875,
+        39
+      ]
+    }
+  ],
+  "relationships": 72,
+  "maxEndpointErrorPx": 0.00006103515625
+}
